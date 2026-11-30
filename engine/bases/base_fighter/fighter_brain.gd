@@ -6,7 +6,7 @@ const DASH_INPUT_BUFFER_FRAMES: int = 15
 const DASH_BUFFER_FRAMES: int = 9
 const DODGE_DIR_BUFFER_FRAMES: int = 7
 const DODGE_BUFFER_FRAMES: int = 9
-const GUARD_BUFFER_FRAMES: int = 25
+const GUARD_BUFFER_FRAMES: int = 15
 const ATTACK_BUFFER_FRAMES: int = 9
 const ATTACK_DIR_BUFFER_FRAMES: int = 7
 const GUARD_COOLDOWN_FRAMES: int = 20
@@ -15,7 +15,6 @@ const STOP_THRESHOLD: float = 1.0
 const CHASE_WINDOW_FRAMES: int = 60
 const CHASE_SPEED: float = 0.07
 const STUN_KB_DECAY: float = 0.85
-
 
 enum AttackType{
 	NML = 0,
@@ -82,7 +81,6 @@ enum SpriteModes{
 #@onready var grab_point: Marker3D = $GrabBox/GrabPoint
 
 var is_turning: bool = false
-var grounded: bool = false
 var can_guard_cancel: bool = false
 var fast_falling: bool = false
 
@@ -106,8 +104,8 @@ var attack_buffer: int = 0
 var grab_buffer: int = 0
 var dash_input_buffer: int = 0
 var dash_buffer: int = 0
-var dodge_buffer: int = 0
 var dodge_dir_buffer: int = 0
+var dodge_buffer: int = 0
 var guard_buffer: int = 0
 var dodge_cooldown: int = 0
 var grab_cooldown: int = 0
@@ -193,13 +191,13 @@ func _ready() -> void:
 				#ground_special = SpecialType.PWR
 
 func _get_local_input() -> Dictionary:
-	var move_vector = Input.get_vector(&"MoveLeft", &"MoveRight", &"MoveUp", &"MoveDown")
-	var atk_vector = Input.get_vector(&"AttackLeft", &"AttackRight", &"AttackUp", &"AttackDown")
+	var move_vector = get_joy_input(Input.get_vector(&"MoveLeft", &"MoveRight", &"MoveUp", &"MoveDown"))
+	var atk_vector = get_joy_input(Input.get_vector(&"AttackLeft", &"AttackRight", &"AttackUp", &"AttackDown"))
 	var left: float = float(Input.is_action_just_pressed(&"MoveLeft") || Input.is_action_just_pressed(&"AttackLeft"))
 	var right: float = float(Input.is_action_just_pressed(&"MoveRight") || Input.is_action_just_pressed(&"AttackRight"))
 	var up: float = float(Input.is_action_just_pressed(&"MoveUp") || Input.is_action_just_pressed(&"AttackUp"))
 	var down: float = float(Input.is_action_just_pressed(&"MoveDown") || Input.is_action_just_pressed(&"AttackDown"))
-	var throw_vector: Vector2 = Vector2(right-left, down-up).normalized()
+	var throw_vector: Vector2 = get_joy_input(Vector2(right-left, down-up).normalized())
 	
 	var input := {}
 	if move_vector != Vector2.ZERO:
@@ -291,19 +289,45 @@ func _predict_remote_input(previous_input: Dictionary, ticks_since_real_input: i
 
 func _network_process(input: Dictionary) -> void:
 	local_input = input
-	move_and_slide()
-	force_update_transform()
-	grounded = is_on_floor()
 	if sm.state != -1:
 		sm.global_state_update(SyncManager.tick_time)
 		sm.state_update(SyncManager.tick_time)
 
 func _save_state() -> Dictionary:
 	return {
+		global_position_x = global_position.x,
+		global_position_y = global_position.y,
+		global_position_z = global_position.z,
+		velocity_x = velocity.x,
+		velocity_y = velocity.y,
+		velocity_z = velocity.z,
 		frame = frame,
 		sub_frame = sub_frame,
-		global_position = global_position,
-		velocity = velocity,
+		global_facing_dir = global_facing_dir,
+		global_facing_dir_h = global_facing_dir_h,
+		on_floor = on_floor,
+		on_wall = on_wall,
+		on_ceil = on_ceil,
+		is_turning = is_turning,
+		fast_falling = fast_falling,
+		local_flip_h = local_flip_h,
+		jump_buffer = jump_buffer,
+		attack_dir_buffer = attack_dir_buffer,
+		attack_buffer = attack_buffer,
+		grab_buffer = grab_buffer,
+		dash_input_buffer = dash_input_buffer,
+		dash_buffer = dash_buffer,
+		dodge_dir_buffer = dodge_dir_buffer,
+		dodge_buffer = dodge_buffer,
+		guard_buffer = guard_buffer,
+		land_lag = land_lag,
+		land_decel = land_decel,
+		move_input_raw = move_input_raw,
+		last_move_input_raw = last_move_input_raw,
+		atk_stk_input_raw = atk_stk_input_raw,
+		last_atk_stk_input_raw = last_atk_stk_input_raw,
+		move_input = move_input,
+		dodge_input = dodge_input,
 		state = sm.state,
 		substate = sm.substate,
 		prev_state = sm.prev_state,
@@ -311,16 +335,67 @@ func _save_state() -> Dictionary:
 	}
 
 func _load_state(state: Dictionary) -> void:
+	global_position.x = state['global_position_x']
+	global_position.y = state['global_position_y']
+	global_position.z = state['global_position_z']
+	velocity.x = state['velocity_x']
+	velocity.y = state['velocity_y']
+	velocity.z = state['velocity_z']
+	on_floor = state['on_floor']
+	on_wall = state['on_wall']
+	on_ceil = state['on_ceil']
 	frame = state['frame']
 	sub_frame = state['sub_frame']
-	global_position = state['global_position']
-	velocity = state['velocity']
+	global_facing_dir = state['global_facing_dir']
+	global_facing_dir_h = state['global_facing_dir_h']
+	is_turning = state['is_turning']
+	fast_falling = state['fast_falling']
+	local_flip_h = state['local_flip_h']
+	jump_buffer = state['jump_buffer']
+	attack_dir_buffer = state['attack_dir_buffer']
+	attack_buffer = state['attack_buffer']
+	grab_buffer = state['grab_buffer']
+	dash_input_buffer = state['dash_input_buffer']
+	dash_buffer = state['dash_buffer']
+	dodge_dir_buffer = state['dodge_dir_buffer']
+	dodge_buffer = state['dodge_buffer']
+	guard_buffer = state['guard_buffer']
+	land_lag = state['land_lag']
+	land_decel = state['land_decel']
+	move_input_raw = state['move_input_raw']
+	last_move_input_raw = state['last_move_input_raw']
+	atk_stk_input_raw = state['atk_stk_input_raw']
+	last_atk_stk_input_raw = state['last_atk_stk_input_raw']
+	move_input = state['move_input']
+	dodge_input = state['dodge_input']
 	sm.state = state['state']
 	sm.substate = state['substate']
 	sm.prev_state = state['prev_state']
 	sm.state_data = state['state_data'].duplicate(true)
+	global_position = global_position.snappedf(0.001)
 	force_update_transform()
 
+#func _sync_properties() -> Array:
+	#return [
+		#"frame",
+		#"sub_frame",
+		#"on_floor",
+		#"on_wall",
+		#"local_flip_h",
+		#"jump_buffer",
+		#"attack_dir_buffer",
+		#"attack_buffer",
+		#"grab_buffer",
+		#"dash_input_buffer",
+		#"dash_buffer",
+		#"dodge_dir_buffer",
+		#"dodge_buffer",
+		#"guard_buffer",
+		#"dodge_cooldown",
+		#"grab_cooldown",
+		#"land_lag",
+		#"land_decel",
+	#]
 
 func wake() -> void:
 	#super()
@@ -339,29 +414,43 @@ func start() -> void:
 
 func update(delta: float) -> void:
 	var delta_frame: float = 1
-	frame += 1
-	sub_frame += 1
-	SyncManager.set_synced(self, "dash_input_buffer", dash_input_buffer-1)
-	SyncManager.set_synced(self, "dash_buffer", dash_buffer-1)
-	SyncManager.set_synced(self, "jump_buffer", jump_buffer-1)
-	SyncManager.set_synced(self, "dodge_dir_buffer", dodge_dir_buffer-1)
-	SyncManager.set_synced(self, "dodge_buffer", dodge_buffer-1)
-	SyncManager.set_synced(self, "guard_buffer", guard_buffer-1)
-	SyncManager.set_synced(self, "guard_cooldown", guard_cooldown-1)
-	SyncManager.set_synced(self, "dodge_cooldown", dodge_cooldown-1)
-	SyncManager.set_synced(self, "grab_cooldown", grab_cooldown-1)
-	SyncManager.set_synced(self, "attack_buffer", attack_buffer-1)
-	SyncManager.set_synced(self, "attack_dir_buffer", attack_dir_buffer-1)
-	SyncManager.set_synced(self, "grab_buffer", grab_buffer-1)
-	SyncManager.set_synced(self, "chase_window", chase_window-1)
+	if pause_dur == 0:
+		frame += 1
+		sub_frame += 1
+	dash_input_buffer -= 1
+	dash_input_buffer = maxi(dash_input_buffer, 0)
+	dash_buffer -= 1
+	dash_buffer = maxi(dash_buffer, 0)
+	jump_buffer -= 1
+	jump_buffer = maxi(jump_buffer, 0)
+	dodge_dir_buffer -= 1
+	dodge_dir_buffer = maxi(dodge_dir_buffer, 0)
+	dodge_buffer -= 1
+	dodge_buffer = maxi(dodge_buffer, 0)
+	guard_buffer -= 1
+	guard_buffer = maxi(guard_buffer, 0)
+	guard_cooldown -= 1
+	guard_cooldown = maxi(guard_cooldown, 0)
+	dodge_cooldown -= 1
+	dodge_cooldown = maxi(dodge_cooldown, 0)
+	grab_cooldown -= 1
+	grab_cooldown = maxi(grab_cooldown, 0)
+	attack_buffer -= 1
+	attack_buffer = maxi(attack_buffer, 0)
+	attack_dir_buffer -= 1
+	attack_dir_buffer = maxi(attack_dir_buffer, 0)
+	grab_buffer -= 1
+	grab_buffer = maxi(grab_buffer, 0)
+	chase_window -= 1
+	chase_window = maxi(chase_window, 0)
 	
 	if chase_window <= 0 && chase_target != null && sm.state != sm.states.CHS:
-		SyncManager.set_synced(self, "chase_window", 0)
+		chase_window = 0
 		chase_target = null
 	
 	match control_mode:
 		ControlModes.INP_PLR:
-			var new_move_input_raw: Vector2 = get_joy_input(local_input.get("move_vector", Vector2.ZERO))
+			var new_move_input_raw: Vector2 = local_input.get("move_vector", Vector2.ZERO)
 			if move_input_raw == Vector2.ZERO && new_move_input_raw.length() > PlayerInput.DEADZONE:
 				on_move_press(new_move_input_raw)
 			move_input_raw = new_move_input_raw
@@ -397,14 +486,28 @@ func update(delta: float) -> void:
 			on_guard_press()
 	
 	if move_input.length() <= PlayerInput.DEADZONE:
-		SyncManager.set_synced(self, "attack_dir_buffer", 0)
+		attack_dir_buffer = 0
 	if attack_dir_buffer <= 0:
 		attack_input = AttackInput.NTL
 	
-	#if global_facing_dir_h == 1.0:
-		#sprite_anchor.rotation.y = 0.0
-	#else:
-		#sprite_anchor.rotation.y = PI
+	#walk(
+		#move_input,
+		#data.walk_speed,
+		#data.get_walk_accel_amount(),
+		#data.get_walk_decel_amount(),
+		#SyncManager.tick_time
+		#)
+	#
+	#apply_gravity(
+		#SyncManager.tick_time,
+		#data.get_fall_gravity(),
+		#data.fall_max_speed
+		#)
+	#
+	if jump_buffer > 0:
+		if on_floor:
+			jump_buffer = 0
+			jump(data.get_full_jump_force())
 	
 	sprite.flipped = global_facing_dir_h <= 0.0
 	update_self(delta)
@@ -413,15 +516,15 @@ func update_freeze(delta: float) -> void:
 	if pause_frame < pause_dur:
 		global_position = pause_pos
 		velocity = Vector3.ZERO
-		pause_frame += floorf(delta*Globals.FPS)
+		pause_frame += 1
 		anim_player.speed_scale = 0.0
 	else:
-		if pause_dur > 0.0:
+		if pause_dur > 0:
 			if pause_vel != Vector3.ZERO:
 				velocity = pause_vel
 				pause_vel = Vector3.ZERO
-			pause_frame = 0.0
-			pause_dur = 0.0
+			pause_frame = 0
+			pause_dur = 0
 			anim_player.speed_scale = 1.0
 			anim_player.advance(0.0)
 
@@ -433,15 +536,15 @@ func reset_frames() -> void:
 	sub_frame = 0
 
 func reset_attack_buffer()-> void:
-	SyncManager.set_synced(self, "attack_buffer", 0)
-	SyncManager.set_synced(self, "attack_dir_buffer", 0)
+	attack_buffer = 0
+	attack_dir_buffer = 0
 
 func apply_gravity(delta: float, gravity_strength: float, max_speed: float = data.fall_max_speed) -> void:
 	velocity.y += gravity_strength*delta
 	velocity.y = maxf(-max_speed, velocity.y)
 
 func input_raw_to_world(input_raw: Vector2) -> Vector3:
-	var input: Vector3 = Vector3(DetMath.rotated(input_raw, cam.rotation.y).x, 0.0, DetMath.rotated(input_raw, cam.rotation.y).y)
+	var input: Vector3 = round(Vector3(DetMath.rotated(input_raw, cam.rotation.y).x, 0.0, DetMath.rotated(input_raw, cam.rotation.y).y)).normalized()
 	return input
 
 static func get_joy_input(input: Vector2, deadzone: float = PlayerInput.DEADZONE) -> Vector2:
@@ -472,39 +575,39 @@ static func get_joy_input(input: Vector2, deadzone: float = PlayerInput.DEADZONE
 
 func on_move_press(input: Vector2) -> void:
 	on_attack_dir_input(input)
-	SyncManager.set_synced(self, "dodge_dir_buffer", DODGE_DIR_BUFFER_FRAMES)
+	dodge_dir_buffer = DODGE_DIR_BUFFER_FRAMES
 	if dash_input_buffer > 0:
-		SyncManager.set_synced(self, "dash_input_buffer", 0)
+		dash_input_buffer = 0
 		if input == last_move_input_raw:
 			on_dash_press()
 	else:
-		SyncManager.set_synced(self, "dash_input_buffer", DASH_INPUT_BUFFER_FRAMES) 
+		dash_input_buffer = DASH_INPUT_BUFFER_FRAMES
 
 func on_jump_press() -> void:
-	SyncManager.set_synced(self, "jump_buffer", JUMP_BUFFER_FRAMES)
+	jump_buffer = JUMP_BUFFER_FRAMES
 
 func on_dash_press() -> void:
-	SyncManager.set_synced(self, "dash_buffer", DASH_BUFFER_FRAMES)
+	dash_buffer = DASH_BUFFER_FRAMES
 
 func on_guard_press() -> void:
 	if dodge_dir_buffer > 0 && move_input_raw.length() > PlayerInput.DEADZONE:
-		SyncManager.set_synced(self, "dodge_buffer", DODGE_BUFFER_FRAMES)
-		SyncManager.set_synced(self, "guard_buffer", 0)
+		dodge_buffer = DODGE_BUFFER_FRAMES
+		guard_buffer = 0
 	else:
-		SyncManager.set_synced(self, "guard_buffer", GUARD_BUFFER_FRAMES)
-		SyncManager.set_synced(self, "dodge_buffer", 0)
+		guard_buffer = GUARD_BUFFER_FRAMES
+		dodge_buffer = 0
 
 func on_attack_press(type: AttackType, input: AttackInput, method: InputMethod = InputMethod.DIR) -> void:
 	buffered_attack_input_data.type = type
 	buffered_attack_input_data.input = input
 	buffered_attack_input_data.method = method
-	SyncManager.set_synced(self, "attack_buffer", ATTACK_BUFFER_FRAMES)
+	attack_buffer = ATTACK_BUFFER_FRAMES
 
 func on_grab_press() -> void:
-	SyncManager.set_synced(self, "grab_buffer", ATTACK_BUFFER_FRAMES)
+	grab_buffer = ATTACK_BUFFER_FRAMES
 
 func on_attack_dir_input(input: Vector2) -> void:
-	SyncManager.set_synced(self, "attack_dir_buffer", ATTACK_DIR_BUFFER_FRAMES)
+	attack_dir_buffer = ATTACK_DIR_BUFFER_FRAMES
 	if signf(input.x) == -local_flip_h:
 		attack_input = AttackInput.BAK
 	else:
@@ -662,13 +765,13 @@ func chase(target_pos: Vector3) -> bool:
 	if frame >= 45:
 		velocity = Vector3.ZERO
 		chase_target = null
-		SyncManager.set_synced(self, "chase_window", 0)
+		chase_window = 0
 		return true
 	return false
 
 func land(landing_lag: int = data.land_soft_lag, landing_decel: float = data.land_deceleration) -> void:
-	SyncManager.set_synced(self, "land_lag", landing_lag)
-	SyncManager.set_synced(self, "land_decel", FighterData.get_accel_amount(landing_decel, data.walk_speed))
+	land_lag = landing_lag
+	land_decel = FighterData.get_accel_amount(landing_decel, data.walk_speed)
 	sm.change_state(sm.states.LND)
 #endregion
 

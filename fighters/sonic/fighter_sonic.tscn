@@ -28,7 +28,7 @@ shader = ExtResource("5_lbp1w")
 shader_parameter/color = Color(0, 0.2509804, 0.9098039, 0.5019608)
 shader_parameter/texture_alpha = ExtResource("4_67y5v")
 
-[node name="Player" unique_id=1535971227 instance=ExtResource("1_v76ad")]
+[node name="Fighter" unique_id=1535971227 instance=ExtResource("1_v76ad")]
 script = ExtResource("2_cxkcp")
 fighter_data = "uid://dmu4k5t8fwr7e"
 

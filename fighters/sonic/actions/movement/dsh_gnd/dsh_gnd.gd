@@ -36,7 +36,7 @@ func update(delta: float) -> void:
 			return
 	if brain.frame >= 2:
 		sm.input_fast_fall()
-	if brain.is_on_floor() && brain.frame >= 6:
+	if brain.on_floor && brain.frame >= 6:
 		if brain.fast_falling:
 			brain.land(10, 1.0)
 		else:

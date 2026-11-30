@@ -42,12 +42,12 @@ enum AngleTypes{
 var hit_damage: float
 var hit_angle: Vector2
 var hit_knockback: float
-var hit_stun: float
-var hit_lag: float
+var hit_stun: int
+var hit_lag: int
 var shield_damage: float
 var shield_knockback: float
-var shield_stun: float
-var shield_lag: float
+var shield_stun: int
+var shield_lag: int
 var type_launch: LaunchTypes
 var type_hitbox: HitboxTypes
 var type_angle: AngleTypes

@@ -10,23 +10,23 @@ func start(old_state: int) -> void:
 		brain.update_facing_dir(brain.move_input)
 	brain.velocity = Basis(Vector3.UP, brain.global_facing_dir).x*20.0
 	brain.velocity.y = 5.0
-	brain.hurtbox.deactivate()
-	hurtboxes["A"].activate({
-		def = data.combat_def,
-		weight = data.combat_weight
-	})
+	#brain.hurtbox.deactivate()
+	#hurtboxes["A"].activate({
+		#def = data.combat_def,
+		#weight = data.combat_weight
+	#})
 	uses += 1
 
 func update(delta: float) -> void:
 	sm.input_fast_fall()
-	if brain.frame == 6:
-		hurtboxes["A"].hurtbox_mode = HurtboxData.HurtboxModes.NRM
-	if brain.frame == 12:
-		hurtboxes["A"].deactivate()
-		hurtboxes["B"].activate({
-			weight = data.combat_weight,
-			def = data.combat_def
-		})
+	#if brain.frame == 6:
+		#hurtboxes["A"].hurtbox_mode = HurtboxData.HurtboxModes.NRM
+	#if brain.frame == 12:
+		#hurtboxes["A"].deactivate()
+		#hurtboxes["B"].activate({
+			#weight = data.combat_weight,
+			#def = data.combat_def
+		#})
 	if brain.frame == 15:
 		brain.play_section(&"AirAct", &"Loop", &"", true, Animation.LOOP_LINEAR)
 	
@@ -39,7 +39,7 @@ func update(delta: float) -> void:
 					sm.get_special(FighterBrain.SpecialVariant.AIR, FighterBrain.AttackInput.BAK)
 					): return
 		else:
-			if brain.frame >= 20.0:
+			if brain.frame >= 20:
 				if sm.input_attack(
 					sm.states.ATK_ARN,
 					sm.states.ATK_ARF,
@@ -51,7 +51,7 @@ func update(delta: float) -> void:
 					sm.states.ATK_ARA,
 					sm.states.ATK_ARA
 					): return
-	if brain.frame >= 30.0:
+	if brain.frame >= 30:
 		sm.change_state(sm.states.AIR)
 		return
 	if brain.frame >= 7 || brain.fast_falling:
@@ -68,4 +68,4 @@ func end(new_state: int) -> void:
 	super(new_state)
 	if new_state == sm.states.LND && brain.fast_falling:
 		brain.fast_falling = false
-	brain.hurtbox.activate()
+	#brain.hurtbox.activate()

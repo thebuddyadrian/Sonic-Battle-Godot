@@ -74,6 +74,7 @@ autoplay = &"Idle"
 script = ExtResource("4_srrlm")
 
 [node name="ShadowRayCast" type="RayCast3D" parent="." unique_id=1155105408]
+visible = false
 target_position = Vector3(0, -5, 0)
 collision_mask = 3
 script = ExtResource("5_06n2y")
