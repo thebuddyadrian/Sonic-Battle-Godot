@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://gcjcfaek4yfg"]
+
+[ext_resource type="Animation" uid="uid://b501w3kulx3t7" path="res://fighters/sonic/animations/tech/wall/tec_wal.tres" id="1_c823l"]
+
+[resource]
+_data = {
+&"tec_wal": ExtResource("1_c823l")
+}

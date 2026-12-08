@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cogeb0ynhe4cr"]
+
+[ext_resource type="Animation" uid="uid://c1xn6pntjeutb" path="res://fighters/sonic/animations/attack/ground/forward/atk_fwh/attack.tres" id="1_4bgj0"]
+[ext_resource type="Animation" uid="uid://cug1lssjy6v4i" path="res://fighters/sonic/animations/attack/ground/forward/atk_fwh/charge.tres" id="2_km36x"]
+
+[resource]
+_data = {
+&"attack": ExtResource("1_4bgj0"),
+&"charge": ExtResource("2_km36x")
+}

@@ -30,7 +30,7 @@ albedo_color = Color(0, 0, 0, 0.6)
 top_radius = 0.52
 bottom_radius = 0.0
 height = 0.001
-radial_segments = 16
+radial_segments = 32
 cap_bottom = false
 
 [node name="Fighter" type="CharacterBody3D" unique_id=1535971227 groups=["network_sync"]]
@@ -58,27 +58,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 [node name="BillboardAnim" type="AnimatedSprite3D" parent="SpriteAnchor" unique_id=1037363561]
 material_override = SubResource("StandardMaterial3D_jo4yj")
 material_overlay = SubResource("ShaderMaterial_lpkxf")
+cast_shadow = 0
 centered = false
 offset = Vector2(-32, -11)
 pixel_size = 0.04
 billboard = 1
+double_sided = false
+texture_filter = 0
 script = ExtResource("3_jkidi")
 metadata/_custom_type_script = "uid://d0127k12xvws"
 
-[node name="AnimationPlayer" type="NetworkAnimationPlayer" parent="." unique_id=16981710]
-process_after = NodePath("..")
-deterministic = true
+[node name="NetworkAnimationPlayer" type="NetworkAnimationPlayer" parent="." unique_id=16981710]
 autoplay = &"Idle"
 
 [node name="FighterStateMachine" type="Node" parent="." unique_id=345778050]
 script = ExtResource("4_srrlm")
 
 [node name="ShadowRayCast" type="RayCast3D" parent="." unique_id=1155105408]
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 target_position = Vector3(0, -5, 0)
-collision_mask = 3
 script = ExtResource("5_06n2y")
 
 [node name="Shadow" type="MeshInstance3D" parent="ShadowRayCast" unique_id=497378944]
 material_override = SubResource("StandardMaterial3D_2nc8i")
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_uwfmh")

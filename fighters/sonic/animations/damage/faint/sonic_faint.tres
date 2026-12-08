@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dyiatbjd2w6vt"]
+
+[ext_resource type="Animation" uid="uid://caubn53ayre87" path="res://fighters/sonic/animations/damage/faint/faint.tres" id="1_g75is"]
+
+[resource]
+_data = {
+&"faint": ExtResource("1_g75is")
+}

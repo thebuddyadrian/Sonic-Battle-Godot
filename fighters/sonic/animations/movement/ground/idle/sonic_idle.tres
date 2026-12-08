@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://68diroy1lwv3"]
+
+[ext_resource type="Animation" uid="uid://b0eb5sxf4f6h7" path="res://fighters/sonic/animations/movement/ground/idle/loop.tres" id="1_p3fr6"]
+
+[resource]
+_data = {
+&"loop": ExtResource("1_p3fr6")
+}

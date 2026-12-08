@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cd34ut78la5hw"]
+
+[ext_resource type="Animation" uid="uid://6bl0dg5lw324" path="res://fighters/sonic/animations/movement/aerial/fal_fre/loop.tres" id="1_d4xf1"]
+[ext_resource type="Animation" uid="uid://demjk8expff54" path="res://fighters/sonic/animations/movement/aerial/fal_fre/start.tres" id="2_xxk8t"]
+
+[resource]
+_data = {
+&"loop": ExtResource("1_d4xf1"),
+&"start": ExtResource("2_xxk8t")
+}

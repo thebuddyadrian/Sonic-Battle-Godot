@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cvclfly2po1rk"]
+
+[ext_resource type="Animation" uid="uid://bstumhd645dg6" path="res://fighters/sonic/animations/movement/aerial/chase/loop.tres" id="1_p8wtq"]
+[ext_resource type="Animation" uid="uid://bx2srxnkl88yl" path="res://fighters/sonic/animations/movement/aerial/chase/start.tres" id="2_bt548"]
+
+[resource]
+_data = {
+&"loop": ExtResource("1_p8wtq"),
+&"start": ExtResource("2_bt548")
+}

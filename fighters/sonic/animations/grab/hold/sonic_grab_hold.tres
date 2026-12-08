@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://chlmm315w3j6i"]
+
+[ext_resource type="Animation" uid="uid://s10wmaelx2ab" path="res://fighters/sonic/animations/grab/hold/grab_hold.tres" id="1_61goc"]
+
+[resource]
+_data = {
+&"grab_hold": ExtResource("1_61goc")
+}

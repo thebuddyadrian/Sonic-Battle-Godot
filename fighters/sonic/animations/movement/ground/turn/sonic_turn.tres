@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://mijkiaduxxn8"]
+
+[ext_resource type="Animation" uid="uid://c1rdl1a08thaj" path="res://fighters/sonic/animations/movement/ground/turn/idle.tres" id="1_teh3d"]
+[ext_resource type="Animation" uid="uid://dkl4e8xw7n6r2" path="res://fighters/sonic/animations/movement/ground/turn/walk.tres" id="2_ndcb7"]
+
+[resource]
+_data = {
+&"idle": ExtResource("1_teh3d"),
+&"walk": ExtResource("2_ndcb7")
+}

@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://b3xavn1a2t5jo"]
+
+[ext_resource type="Animation" uid="uid://3n73pctovf4f" path="res://fighters/sonic/animations/specials/aerial/power/forward/pwr_arf.tres" id="1_adrsi"]
+
+[resource]
+_data = {
+&"pwr_arf": ExtResource("1_adrsi")
+}

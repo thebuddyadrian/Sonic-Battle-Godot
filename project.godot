@@ -57,7 +57,11 @@ multirun/number_of_windows=2
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
-window/vsync/vsync_mode=0
+
+[editor]
+
+script/templates_search_path="res://engine/script_templates"
+naming/script_name_casing=2
 
 [editor_plugins]
 
@@ -341,8 +345,13 @@ ui_cancel2={
 ]
 }
 
+[input_devices]
+
+joypads/ignore_joypad_on_unfocused_application=true
+
 [network]
 
+rollback/input_delay=3
 rollback/classes/message_serializer="uid://ccea36yieyk3n"
 rollback/debug/rollback_ticks=4
 rollback/debug/random_rollback_ticks=10
@@ -351,6 +360,7 @@ rollback/log_inspector/replay_match_scene_path="uid://ck27muptncsc5"
 
 [physics]
 
+common/physics_jitter_fix=0.0
 3d/physics_engine="Rapier3D"
 
 [rendering]

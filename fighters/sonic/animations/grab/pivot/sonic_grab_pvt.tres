@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://c8cr0ayb06vhk"]
+
+[ext_resource type="Animation" uid="uid://bh06co3m3g1wt" path="res://fighters/sonic/animations/grab/pivot/grab_pvt.tres" id="1_v55g0"]
+
+[resource]
+_data = {
+&"grab_pvt": ExtResource("1_v55g0")
+}

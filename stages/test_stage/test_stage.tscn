@@ -12,6 +12,7 @@ albedo_texture = ExtResource("3_25jh6")
 uv1_scale = Vector3(50, 30, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pxqft"]
+lightmap_size_hint = Vector2i(504, 266)
 material = SubResource("StandardMaterial3D_gaejm")
 size = Vector3(50, 1, 50)
 
@@ -34,18 +35,18 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2064940473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66347265, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_pxqft")
 
 [node name="FloorMesh" type="MeshInstance3D" parent="StaticBody3D" unique_id=1869175606]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66347265, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_pxqft")
 
 [node name="PlayerSpawn1" type="Marker3D" parent="." unique_id=1054041240]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
 
 [node name="PlayerSpawn2" type="Marker3D" parent="." unique_id=1370075631]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
 
 [node name="PlayerSpawn3" type="Marker3D" parent="." unique_id=559216263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)

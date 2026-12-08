@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dxk7d00tfnual"]
+
+[ext_resource type="Animation" uid="uid://bv6foixscpaol" path="res://fighters/sonic/animations/throw/down/thw_dwn.tres" id="1_326v5"]
+
+[resource]
+_data = {
+&"thw_dwn": ExtResource("1_326v5")
+}

@@ -1,0 +1,14 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cjtgqoh48cgg5"]
+
+[ext_resource type="Animation" uid="uid://oieon83bb3nw" path="res://fighters/sonic/animations/defense/dodge/dge_fwd/end.tres" id="1_vdwgv"]
+[ext_resource type="Animation" uid="uid://c062po3ru1cfc" path="res://fighters/sonic/animations/defense/dodge/dge_fwd/lag.tres" id="2_aop3w"]
+[ext_resource type="Animation" uid="uid://bdot7mdr35g7t" path="res://fighters/sonic/animations/defense/dodge/dge_fwd/roll.tres" id="3_q8vtp"]
+[ext_resource type="Animation" uid="uid://7lag843twppl" path="res://fighters/sonic/animations/defense/dodge/dge_fwd/start.tres" id="4_junkt"]
+
+[resource]
+_data = {
+&"end": ExtResource("1_vdwgv"),
+&"lag": ExtResource("2_aop3w"),
+&"roll": ExtResource("3_q8vtp"),
+&"start": ExtResource("4_junkt")
+}

@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cstup1psyytj8"]
+
+[ext_resource type="Animation" uid="uid://dx766r6nym73w" path="res://fighters/sonic/animations/attack/ground/dash/atk_dsh/atk_dsh.tres" id="1_sjstn"]
+
+[resource]
+_data = {
+&"atk_dsh": ExtResource("1_sjstn")
+}

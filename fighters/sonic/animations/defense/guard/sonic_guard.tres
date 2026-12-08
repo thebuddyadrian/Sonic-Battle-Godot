@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://du2yf7hhu7y5n"]
+
+[ext_resource type="Animation" uid="uid://b4s7clpkwbcr4" path="res://fighters/sonic/animations/defense/guard/drop.tres" id="1_80ljw"]
+[ext_resource type="Animation" uid="uid://dsmy6ne55t65f" path="res://fighters/sonic/animations/defense/guard/hold.tres" id="2_4jj54"]
+
+[resource]
+_data = {
+&"drop": ExtResource("1_80ljw"),
+&"hold": ExtResource("2_4jj54")
+}

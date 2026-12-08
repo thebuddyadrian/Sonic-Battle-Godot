@@ -1,0 +1,20 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://bjnevkhis6cqs"]
+
+[ext_resource type="Animation" uid="uid://d1v3ps5ft5f7d" path="res://fighters/sonic/animations/specials/ground/power/forward/crash_end.tres" id="1_omhwy"]
+[ext_resource type="Animation" uid="uid://cp18qjtwojvm0" path="res://fighters/sonic/animations/specials/ground/power/forward/crash_start.tres" id="2_yauoq"]
+[ext_resource type="Animation" uid="uid://jiumr4put5su" path="res://fighters/sonic/animations/specials/ground/power/forward/end.tres" id="3_dk47s"]
+[ext_resource type="Animation" uid="uid://bkhtu01eirwdx" path="res://fighters/sonic/animations/specials/ground/power/forward/loop_east.tres" id="4_sty6y"]
+[ext_resource type="Animation" uid="uid://bgsosn8y4oxf3" path="res://fighters/sonic/animations/specials/ground/power/forward/loop_north.tres" id="5_ruqkg"]
+[ext_resource type="Animation" uid="uid://cpmmq6g6sraur" path="res://fighters/sonic/animations/specials/ground/power/forward/loop_south.tres" id="6_nshe1"]
+[ext_resource type="Animation" uid="uid://q64aiobwy0lj" path="res://fighters/sonic/animations/specials/ground/power/forward/start.tres" id="7_sxuuk"]
+
+[resource]
+_data = {
+&"crash_end": ExtResource("1_omhwy"),
+&"crash_start": ExtResource("2_yauoq"),
+&"end": ExtResource("3_dk47s"),
+&"loop_east": ExtResource("4_sty6y"),
+&"loop_north": ExtResource("5_ruqkg"),
+&"loop_south": ExtResource("6_nshe1"),
+&"start": ExtResource("7_sxuuk")
+}

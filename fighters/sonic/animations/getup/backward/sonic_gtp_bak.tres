@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dm4787frapolo"]
+
+[ext_resource type="Animation" uid="uid://dtj2i2q8hq22e" path="res://fighters/sonic/animations/getup/backward/gtp_bak.tres" id="1_w85oc"]
+
+[resource]
+_data = {
+&"gtp_bak": ExtResource("1_w85oc")
+}

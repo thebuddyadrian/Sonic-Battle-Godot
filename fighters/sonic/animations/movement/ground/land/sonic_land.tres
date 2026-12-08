@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://ud8nssijim4b"]
+
+[ext_resource type="Animation" uid="uid://c35c8garybuiq" path="res://fighters/sonic/animations/movement/ground/land/end.tres" id="1_cdoge"]
+[ext_resource type="Animation" uid="uid://3iocgxkymitf" path="res://fighters/sonic/animations/movement/ground/land/start.tres" id="2_1camp"]
+
+[resource]
+_data = {
+&"end": ExtResource("1_cdoge"),
+&"start": ExtResource("2_1camp")
+}

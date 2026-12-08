@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://b7uklcamjcwx1"]
+
+[ext_resource type="Animation" uid="uid://ijyymbx5onkk" path="res://fighters/sonic/animations/movement/aerial/jump/apex.tres" id="1_77pta"]
+[ext_resource type="Animation" uid="uid://cbdswsi6tayvx" path="res://fighters/sonic/animations/movement/aerial/jump/loop.tres" id="2_kadmr"]
+[ext_resource type="Animation" uid="uid://bmxtkumtaemoe" path="res://fighters/sonic/animations/movement/aerial/jump/squat.tres" id="3_oy2hq"]
+
+[resource]
+_data = {
+&"apex": ExtResource("1_77pta"),
+&"loop": ExtResource("2_kadmr"),
+&"squat": ExtResource("3_oy2hq")
+}

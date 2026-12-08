@@ -6,7 +6,6 @@ class_name BattleAnimatedSprite3D
 @export var flipped: bool = false : set = set_flipped
 @export var default_cull_layer: int = 7
 @export var flipped_cull_layer: int = 8
-@export var z_offset: float = 0.5
 var flipped_sprite: AnimatedSprite3D
 
 # Create child flipped_sprite, which is a copy of the current sprite
@@ -15,12 +14,12 @@ func _ready():
 	if !Engine.is_editor_hint():
 		layers = 1 << default_cull_layer
 		flipped_sprite = AnimatedSprite3D.new()
+		add_child(flipped_sprite)
 		for property in flipped_sprite.get_property_list():
 			var property_name: StringName = property["name"]
 			if property_name == "script":
 				continue
 			flipped_sprite.set(property_name, get(property_name))
-		add_child(flipped_sprite)
 		flipped_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		flipped_sprite.layers = 1 << flipped_cull_layer
 		animation_changed.connect(_on_animation_changed)

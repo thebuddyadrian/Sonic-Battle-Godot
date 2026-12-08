@@ -1,0 +1,16 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://b51c7gjt0yfk5"]
+
+[ext_resource type="Animation" uid="uid://cxnr5pil7kcb0" path="res://fighters/sonic/animations/specials/aerial/power/neutral/end.tres" id="1_etgfc"]
+[ext_resource type="Animation" uid="uid://b34sugf8dosw2" path="res://fighters/sonic/animations/specials/aerial/power/neutral/loop_east.tres" id="2_a007e"]
+[ext_resource type="Animation" uid="uid://mb5egj7gsdtq" path="res://fighters/sonic/animations/specials/aerial/power/neutral/loop_north.tres" id="3_ddu20"]
+[ext_resource type="Animation" uid="uid://cqydwvr8g4gt4" path="res://fighters/sonic/animations/specials/aerial/power/neutral/loop_south.tres" id="4_kglc0"]
+[ext_resource type="Animation" uid="uid://dp3k4dsemt5x0" path="res://fighters/sonic/animations/specials/aerial/power/neutral/start.tres" id="5_mk47r"]
+
+[resource]
+_data = {
+&"end": ExtResource("1_etgfc"),
+&"loop_east": ExtResource("2_a007e"),
+&"loop_north": ExtResource("3_ddu20"),
+&"loop_south": ExtResource("4_kglc0"),
+&"start": ExtResource("5_mk47r")
+}

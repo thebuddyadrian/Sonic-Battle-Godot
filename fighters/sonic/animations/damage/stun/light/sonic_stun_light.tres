@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dac6ctox82l4b"]
+
+[ext_resource type="Animation" uid="uid://byquc0aglco45" path="res://fighters/sonic/animations/damage/stun/light/end.tres" id="1_1lpsq"]
+[ext_resource type="Animation" uid="uid://w3feivm8snsw" path="res://fighters/sonic/animations/damage/stun/light/start.tres" id="2_6st3b"]
+
+[resource]
+_data = {
+&"end": ExtResource("1_1lpsq"),
+&"start": ExtResource("2_6st3b")
+}

@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://de47c13falu3g"]
+
+[ext_resource type="Animation" uid="uid://dek5l4qao2jr8" path="res://fighters/sonic/animations/damage/crash/floor/apex.tres" id="1_kuf1l"]
+[ext_resource type="Animation" uid="uid://csq04mxd5jwx6" path="res://fighters/sonic/animations/damage/crash/floor/land.tres" id="2_gahqi"]
+[ext_resource type="Animation" uid="uid://yqrrmpqs14dh" path="res://fighters/sonic/animations/damage/crash/floor/loop.tres" id="3_jcs04"]
+
+[resource]
+_data = {
+&"apex": ExtResource("1_kuf1l"),
+&"land": ExtResource("2_gahqi"),
+&"loop": ExtResource("3_jcs04")
+}

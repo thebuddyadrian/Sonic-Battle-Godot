@@ -2,15 +2,62 @@
 class_name FighterData extends Resource
 
 @export var display_name: String
-@export_group("File Paths")
+@export_group("Icons")
 @export_file var portrait_path: String
 @export_file var life_icon_path: String
+
+#Animations
+@export_group("Animations", "anim_")
+@export_subgroup("Ground", "anim_")
+@export var anim_idle: AnimationLibrary
+@export var anim_walk: AnimationLibrary
+@export var anim_turn: AnimationLibrary
+@export var anim_stop: AnimationLibrary
+@export var anim_land: AnimationLibrary
+@export_subgroup("Aerial", "anim_")
+@export var anim_jump: AnimationLibrary
+@export var anim_chase: AnimationLibrary
+@export_subgroup("Aerial/Fall", "anim_fal_")
+@export var anim_fal_nrm: AnimationLibrary
+@export var anim_fal_fre: AnimationLibrary
+@export_subgroup("Defense", "anim_")
+@export var anim_guard: AnimationLibrary
+@export var anim_heal: AnimationLibrary
+@export_subgroup("Defense/Dodge", "anim_dge_")
+@export var anim_dge_spt: AnimationLibrary
+@export var anim_dge_fwd: AnimationLibrary
+@export var anim_dge_bak: AnimationLibrary
+@export var anim_dge_air: AnimationLibrary
+@export_subgroup("Damage", "anim_")
+@export var anim_faint: AnimationLibrary
+@export_subgroup("Damage/Stun", "anim_stun_")
+@export var anim_stun_light: AnimationLibrary
+@export var anim_stun_heavy: AnimationLibrary
+@export var anim_stun_upper: AnimationLibrary
+@export var anim_stun_grab: AnimationLibrary
+@export var anim_stun_recoil: AnimationLibrary
+@export_subgroup("Damage/Crash", "anim_crash_")
+@export var anim_crash_floor: AnimationLibrary
+@export var anim_crash_wall: AnimationLibrary
+@export_subgroup("Getup", "anim_gtp_")
+@export var anim_gtp_ntl: AnimationLibrary
+@export var anim_gtp_fwd: AnimationLibrary
+@export var anim_gtp_bak: AnimationLibrary
+@export var anim_gtp_atk: AnimationLibrary
+@export_subgroup("Tech", "anim_tec_")
+@export var anim_tec_gnd: AnimationLibrary
+@export var anim_tec_ntl: AnimationLibrary
+@export var anim_tec_fwd: AnimationLibrary
+@export var anim_tec_bak: AnimationLibrary
+@export var anim_tec_wal: AnimationLibrary
+
+#Ground
 @export_group("Ground")
 @export_subgroup("Walk", "walk")
 @export var walk_speed: float = 10.0
 @export var walk_acceleration: float = 2.0
 @export var walk_deceleration: float = 3.0
-@export var walk_startup_frames: int = 5
+@export var walk_start_frames: int = 5
 @export var walk_start_acceleration: float = 0.2
 @export var walk_start_speed: float = 4.0
 @export var walk_stop_frames: int = 14
@@ -21,15 +68,6 @@ class_name FighterData extends Resource
 @export var land_soft_lag: int = 4
 @export var land_hard_lag: int = 20
 @export var land_deceleration: float = 0.5
-@export_subgroup("Dodge", "dodge")
-@export var dodge_startup_frames: int = 4
-@export var dodge_active_frames: int = 11
-@export var dodge_endlag_frames: int = 14
-@export var dodge_cooldown_frames: int = 20
-@export var dodge_speed: float = 20.0
-@export var dodge_acceleration: float = 10.0
-@export var dodge_deceleration: float = 5.0
-#TODO - Add dodge decay
 
 #Air
 @export_group("Air")
@@ -49,71 +87,75 @@ class_name FighterData extends Resource
 @export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var jump_full_frames_to_peak: int = 30
 @export_subgroup("Fall", "fall")
 @export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var fall_frames_to_descent: int = 25
-@export var fall_fast_frames_to_descent: int = 15
+@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var fall_fast_frames_to_descent: int = 15
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var fall_max_speed: float = 25.0
 @export_custom(PROPERTY_HINT_NONE, "suffix:m/s") var fall_fast_max_speed: float = 40.0
 
 #Guard
-#@export_group("Guard", "guard")
-#@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var guard_startup_frames: float = 5.0
-#@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var guard_active_frames: float = 15.0
-#@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var guard_endlag_frames: float = 10.0
-#@export var guard_blockstun: float = 30.0
-
-#Grab
-#@export_group("Grab", "grab")
-#@export_subgroup("Idle", "grab_idle")
-#@export var grab_idle_startup_frames: float = 6.0
-#@export var grab_idle_active_frames: float = 2.0
-#@export var grab_idle_endlag_frames: float = 27.0
-#@export_subgroup("Dash", "grab_dash")
-#@export var grab_dash_startup_frames: float = 9.0
-#@export var grab_dash_active_frames: float = 2.0
-#@export var grab_dash_endlag_frames: float = 32.0
-#@export_subgroup("Pivot", "grab_pivot")
-#@export var grab_pivot_startup_frames: float = 10.0
-#@export var grab_pivot_active_frames: float = 2.0
-#@export var grab_pivot_endlag_frames: float = 25.0
-
-#Tech
-@export_group("Tech", "tech")
-@export_subgroup("Neutral", "tech_neutral")
-@export var tech_neutral_invincibility_frames: float = 20.0
-@export var tech_neutral_duration: float = 25.0
-@export_subgroup("Roll", "tech_roll")
-@export var tech_roll_invincibility_frames: float = 20.0
-@export var tech_roll_duration: float = 35.0
-@export var tech_roll_speed: float = 20.0
-@export var tech_roll_deceleration: float = 10.0
+@export_group("Guard", "guard")
+@export var guard_startup_frames: int = 2
+@export var guard_parry_frames: int = 5
+@export var guard_drop_frames: int = 7
+@export var guard_max_health: float = 100.0
+@export var guard_decay_rate: float = 10.0
+@export var guard_restore_rate: float = 20.0
+@export var guard_cooldown: int = 60
 
 #Heal
 @export_group("Heal", "heal")
 @export var heal_hp_rate: float = 5.0
 @export var heal_hg_rate: float = 2.0
-@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var heal_startup_frames: float = 10.0
-@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var heal_endlag_frames: float = 15.0
+@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var heal_startup_frames: int = 10
+@export_custom(PROPERTY_HINT_RANGE, "0,1,1,or_greater,hide_slider,suffix:f") var heal_endlag_frames: int = 15
 
+#Dodge
+@export_group("Dodge", "dge")
+@export_subgroup("Spot", "dge_spt")
+@export var dge_spt_startup_frames: int = 2
+@export var dge_spt_active_frames: int = 12
+@export var dge_spt_endlag_frames: int = 6
+@export var dge_spt_penalty: float = 0.24
+@export var dge_spt_max_penalty: float = 1.2
+@export_subgroup("Forward", "dge_fwd")
+@export var dge_fwd_distance: float = 3.0
+@export var dge_fwd_startup_frames: int = 4
+@export var dge_fwd_active_frames: int = 8
+@export var dge_fwd_endlag_frames: int = 12
+@export var dge_fwd_penalty: float = 0.21
+@export var dge_fwd_max_penalty: float = 0.84
+@export_subgroup("Backward", "dge_bak")
+@export var dge_bak_distance: float = 4.5
+@export var dge_bak_startup_frames: int = 5
+@export var dge_bak_active_frames: int = 12
+@export var dge_bak_endlag_frames: int = 15
+@export var dge_bak_penalty: float = 0.34
+@export var dge_bak_max_penalty: float = 1.0
+
+#Tech
+@export_group("Tech", "tech")
+@export_subgroup("Neutral", "tech_neutral")
+@export var tech_neutral_duration: int = 25
+@export var tech_neutral_invincibility: int = 20
+@export_subgroup("Roll", "tech_roll")
+@export var tech_roll_duration: int = 35
+@export var tech_roll_invincibility: int = 20
+@export var tech_roll_distance: float = 20.0
 
 #Combat
 @export_group("Combat", "combat")
-@export_range(100.0, 700.0, 1.0, "or_greater", "hide_control") var combat_max_hp: float = 300.0
-@export_range(100.0, 200.0, 1.0, "or_greater", "hide_control") var combat_max_hg: float = 100.0
+@export_range(100.0, 2500.0, 1.0, "hide_control") var combat_max_hp: float = 300.0
+@export_range(100.0, 300.0, 1.0, "hide_control") var combat_max_hg: float = 100.0
 @export_range(1.0, 100.0, 1.0, "or_greater", "hide_control") var combat_atk: float = 100.0
 @export_range(1.0, 100.0, 1.0, "or_greater", "hide_control") var combat_def: float = 100.0
 @export var combat_weight: float = 100.0
-@export var combat_hurtbox: HurtboxData
+@export var combat_base_hurtbox: HurtboxData
+
 #Actions
 @export_group("Actions", "act")
 #region MOVEMENT
 @export_subgroup("Dash", "act_dsh")
 @export_file("*.tres") var act_dsh_gnd: String
 @export_file("*.tres") var act_dsh_air: String
-@export_subgroup("Defense", "act_def")
-@export_file("*.tres") var act_def_grd: String
-@export_file("*.tres") var act_def_hel: String
-@export_subgroup("Dodge", "act_dge")
-@export_file("*.tres") var act_dge_gnd: String
-@export_file("*.tres") var act_dge_air: String
 #endregion
 #region GROUND ATTACKS
 @export_subgroup("Attacks")
@@ -144,10 +186,10 @@ class_name FighterData extends Resource
 @export_file("*.tres") var act_atk_aru: String:
 	get():
 		return act_atk_arn if !act_atk_aru else act_atk_aru
-@export_file("*.tres") var act_atk_ara: String:
+@export_file("*.tres") var act_atk_ard: String:
 	get():
-		return act_atk_arn if !act_atk_ara else act_atk_ara
-@export_subgroup("Attacks/Air/Dunk", "act_atk_dnk")
+		return act_atk_arn if !act_atk_ard else act_atk_ard
+@export_subgroup("Attacks/Dunk", "act_atk_dnk")
 @export_file("*.tres") var act_atk_dnk: String
 #endregion
 #region GROUND SPECIALS
@@ -206,7 +248,7 @@ class_name FighterData extends Resource
 		return act_trp_arn if !act_trp_aru else act_trp_aru
 #endregion
 #region DEFENSE SPECIALS
-@export_subgroup("Specials/Defense", "act")
+@export_subgroup("Specials/Defense", "act_")
 @export_file("*.tres") var act_sht_def: String:
 	get():
 		return act_sht_gnn if !act_sht_def else act_sht_def

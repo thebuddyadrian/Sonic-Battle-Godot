@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://bxcj8r0sxr8j1"]
+
+[ext_resource type="Animation" uid="uid://dlmlw45n7dh42" path="res://fighters/sonic/animations/movement/ground/stop/stop.tres" id="1_dpuda"]
+
+[resource]
+_data = {
+&"stop": ExtResource("1_dpuda")
+}

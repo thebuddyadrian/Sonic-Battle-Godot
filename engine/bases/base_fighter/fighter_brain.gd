@@ -11,7 +11,7 @@ const ATTACK_BUFFER_FRAMES: int = 9
 const ATTACK_DIR_BUFFER_FRAMES: int = 7
 const GUARD_COOLDOWN_FRAMES: int = 20
 const DODGE_COOLDOWN_FRAMES: int = 30
-const STOP_THRESHOLD: float = 1.0
+const STOP_THRESHOLD: float = 0.1
 const CHASE_WINDOW_FRAMES: int = 60
 const CHASE_SPEED: float = 0.07
 const STUN_KB_DECAY: float = 0.85
@@ -67,7 +67,7 @@ enum SpriteModes{
 }
 
 
-@export_file("*_data.tres") var fighter_data: String
+@export_file("*_data.tres") var fighter_data_path: String
 @export var player_id: int
 @export var player_name: String
 @export var control_mode: ControlModes = ControlModes.INP_PLR
@@ -151,17 +151,21 @@ signal kod
 
 
 func _ready() -> void:
-	data = ResourceLoader.load(fighter_data)
+	data = ResourceLoader.load(fighter_data_path)
 	sm.data = data
 	for property in data.get_property_list():
-		if property.name.begins_with("act_"):
-			if data.get(property.name):
+		if data.get(property.name):
+			if property.name.begins_with("anim_"):
+				var anim_name: StringName = property.name.erase(0, 5)
+				if !anim_player.has_animation_library(anim_name):
+					anim_player.add_animation_library(anim_name, data.get(property.name))
+			elif property.name.begins_with("act_"):
 				var action: FighterAction = ResourceLoader.load(data.get(property.name))
 				sm.actions[property.name.erase(0, 4)] = action
-	data.combat_hurtbox.weight = data.combat_weight
-	data.combat_hurtbox.defense = data.combat_def
+	data.combat_base_hurtbox.weight = data.combat_weight
+	data.combat_base_hurtbox.defense = data.combat_def
 	health = data.combat_max_hp
-	hurtbox = HurtboxArea.new(data.combat_hurtbox, self)
+	hurtbox = HurtboxArea.new(data.combat_base_hurtbox, self)
 	sm.wake()
 	#hurtbox.reflector_entered.connect(_on_reflect)
 
@@ -301,13 +305,22 @@ func _save_state() -> Dictionary:
 		velocity_x = velocity.x,
 		velocity_y = velocity.y,
 		velocity_z = velocity.z,
+		floor_collider = floor_collider.get_path() if floor_collider != null else NodePath(""),
+		last_platform_transform = last_platform_transform,
+		platform_velocity_x = platform_velocity.x,
+		platform_velocity_y = platform_velocity.y,
+		platform_velocity_z = platform_velocity.z,
 		frame = frame,
 		sub_frame = sub_frame,
 		global_facing_dir = global_facing_dir,
 		global_facing_dir_h = global_facing_dir_h,
 		on_floor = on_floor,
+		floor_normal = floor_normal,
 		on_wall = on_wall,
+		wall_normal = wall_normal,
 		on_ceil = on_ceil,
+		ceil_normal = ceil_normal,
+		snap_to_floor = snap_to_floor,
 		is_turning = is_turning,
 		fast_falling = fast_falling,
 		local_flip_h = local_flip_h,
@@ -341,9 +354,18 @@ func _load_state(state: Dictionary) -> void:
 	velocity.x = state['velocity_x']
 	velocity.y = state['velocity_y']
 	velocity.z = state['velocity_z']
+	floor_collider = get_node_or_null(state['floor_collider'])
+	last_platform_transform = state['last_platform_transform']
+	platform_velocity.x = state['platform_velocity_x']
+	platform_velocity.y = state['platform_velocity_y']
+	platform_velocity.z = state['platform_velocity_z']
 	on_floor = state['on_floor']
+	floor_normal = state['floor_normal']
 	on_wall = state['on_wall']
+	wall_normal = state['wall_normal']
 	on_ceil = state['on_ceil']
+	ceil_normal = state['ceil_normal']
+	snap_to_floor = state['snap_to_floor']
 	frame = state['frame']
 	sub_frame = state['sub_frame']
 	global_facing_dir = state['global_facing_dir']
@@ -374,28 +396,6 @@ func _load_state(state: Dictionary) -> void:
 	sm.state_data = state['state_data'].duplicate(true)
 	global_position = global_position.snappedf(0.001)
 	force_update_transform()
-
-#func _sync_properties() -> Array:
-	#return [
-		#"frame",
-		#"sub_frame",
-		#"on_floor",
-		#"on_wall",
-		#"local_flip_h",
-		#"jump_buffer",
-		#"attack_dir_buffer",
-		#"attack_buffer",
-		#"grab_buffer",
-		#"dash_input_buffer",
-		#"dash_buffer",
-		#"dodge_dir_buffer",
-		#"dodge_buffer",
-		#"guard_buffer",
-		#"dodge_cooldown",
-		#"grab_cooldown",
-		#"land_lag",
-		#"land_decel",
-	#]
 
 func wake() -> void:
 	#super()
@@ -540,8 +540,9 @@ func reset_attack_buffer()-> void:
 	attack_dir_buffer = 0
 
 func apply_gravity(delta: float, gravity_strength: float, max_speed: float = data.fall_max_speed) -> void:
-	velocity.y += gravity_strength*delta
-	velocity.y = maxf(-max_speed, velocity.y)
+	if !on_floor:
+		velocity.y += gravity_strength*delta
+		velocity.y = maxf(-max_speed, velocity.y)
 
 func input_raw_to_world(input_raw: Vector2) -> Vector3:
 	var input: Vector3 = round(Vector3(DetMath.rotated(input_raw, cam.rotation.y).x, 0.0, DetMath.rotated(input_raw, cam.rotation.y).y)).normalized()
@@ -613,33 +614,11 @@ func on_attack_dir_input(input: Vector2) -> void:
 	else:
 		attack_input = AttackInput.FWD
 
-func play_anim(anim_name: StringName, reset: bool = false, loop: Animation.LoopMode = Animation.LOOP_NONE, fighter_lib: String = fighter_name) -> void:
-	var anim_path: String = "%s_anim_lib/%s" % [fighter_lib, anim_name]
-	var anim: Animation = anim_player.get_animation(anim_path)
-	if anim_name == anim_player.assigned_animation:
+func play_anim(anim_name: StringName, reset: bool = false) -> void:
+	if anim_name == anim_player.get_assigned_animation():
 		if !reset: return
-	anim.loop_mode = loop
-	anim_player.stop()
-	anim_player.play(anim_path)
+	anim_player.play(anim_name)
 	anim_player.advance(0.0)
-
-func play_section(anim_name: StringName, start_point: StringName = &"", end_point: StringName = &"", reset: bool = false, loop: Animation.LoopMode = Animation.LOOP_NONE, fighter_lib: String = fighter_name) -> void:
-	var anim_path: String = "%s_anim_lib/%s" % [fighter_lib, anim_name]
-	var anim: Animation = anim_player.get_animation(anim_path)
-	if anim_path == anim_player.assigned_animation:
-		if anim.has_marker(start_point) &&\
-		(anim.get_marker_time(start_point) == anim_player.get_section_start_time()) &&\
-		anim.has_marker(end_point) &&\
-		(anim.get_marker_time(end_point) == anim_player.get_section_end_time()):
-			if !reset: return
-	anim.loop_mode = loop
-	anim_player.stop()
-	anim_player.play(anim_path)
-	anim_player.advance(0.0)
-	anim_player.play_section_with_markers(anim_path, start_point, end_point)
-	anim_player.advance(0.0)
-	if anim.has_marker(start_point):
-		anim_player.seek(anim.get_marker_time(start_point), true, true)
 
 func update_facing_dir(direction: Vector3) -> void:
 	var target_dir: float = DetMath.signed_angle_to_3d(Vector3.RIGHT, direction, Vector3.UP)

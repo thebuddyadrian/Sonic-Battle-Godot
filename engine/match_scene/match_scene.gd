@@ -130,7 +130,7 @@ func initialize_match():
 		player.kod.connect(_on_player_kod)
 		player.global_position = spawn_position.global_position
 		player.wake()
-		player.sm.change_state(player.sm.states.IDL)
+		player.sm.change_state(player.sm.states.IDL, "IDL")
 		
 		
 

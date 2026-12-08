@@ -1,0 +1,10 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://bnqs01kd6e3cf"]
+
+[ext_resource type="Animation" uid="uid://cdefpxaclbose" path="res://fighters/sonic/animations/damage/crash/wall/apex.tres" id="1_fsbfp"]
+[ext_resource type="Animation" uid="uid://cpsygg8k8xckd" path="res://fighters/sonic/animations/damage/crash/wall/loop.tres" id="2_ysran"]
+
+[resource]
+_data = {
+&"apex": ExtResource("1_fsbfp"),
+&"loop": ExtResource("2_ysran")
+}

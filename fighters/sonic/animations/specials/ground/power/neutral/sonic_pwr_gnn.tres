@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cyf3se6tdt75u"]
+
+[ext_resource type="Animation" uid="uid://doo3w8w2p2im3" path="res://fighters/sonic/animations/specials/ground/power/neutral/pwr_gnn.tres" id="1_6ip1f"]
+
+[resource]
+_data = {
+&"pwr_gnn": ExtResource("1_6ip1f")
+}

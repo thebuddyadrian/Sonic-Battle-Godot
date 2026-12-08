@@ -4,9 +4,69 @@
 [ext_resource type="Script" uid="uid://ckdrwjyw4ibp0" path="res://fighters/sonic/sonic_brain.gd" id="2_cxkcp"]
 [ext_resource type="Texture2D" uid="uid://d2hfvlr1paroj" path="res://fighters/sonic/sprites/SonicSpriteSheet.png" id="4_67y5v"]
 [ext_resource type="Shader" uid="uid://blv5m2gdcne5m" path="res://engine/assets/shaders/player/player_highlight.gdshader" id="5_lbp1w"]
+[ext_resource type="AnimationLibrary" uid="uid://gym8ra3xeb3q" path="res://fighters/sonic/animations/movement/aerial/dsh_air/sonic_dsh_air.tres" id="6_3k1go"]
+[ext_resource type="AnimationLibrary" uid="uid://dyi0uq1t7jxup" path="res://fighters/sonic/animations/attack/aerial/forward/atk_arf/sonic_atk_arf.tres" id="6_arxh7"]
+[ext_resource type="AnimationLibrary" uid="uid://cyr5nxgctmm3t" path="res://fighters/sonic/animations/attack/ground/neutral/atk_nt1/sonic_atk_nt1.tres" id="6_iom73"]
+[ext_resource type="AnimationLibrary" uid="uid://cstup1psyytj8" path="res://fighters/sonic/animations/attack/ground/dash/atk_dsh/sonic_atk_dsh.tres" id="6_iqbvo"]
+[ext_resource type="AnimationLibrary" uid="uid://cogeb0ynhe4cr" path="res://fighters/sonic/animations/attack/ground/forward/atk_fwh/sonic_atk_fwh.tres" id="6_jc5ss"]
+[ext_resource type="AnimationLibrary" uid="uid://68diroy1lwv3" path="res://fighters/sonic/animations/movement/ground/idle/sonic_idle.tres" id="6_lbp1w"]
+[ext_resource type="AnimationLibrary" uid="uid://bsgesmdft1wfb" path="res://fighters/sonic/animations/attack/aerial/dash/atk_ard/sonic_atk_ard.tres" id="6_nyfx0"]
 [ext_resource type="SpriteFrames" uid="uid://df8awwisy41ia" path="res://fighters/sonic/resources/sonic_sprite_frames.tres" id="6_or4nb"]
-[ext_resource type="AnimationLibrary" uid="uid://dqpdkjdlfe5vp" path="res://fighters/sonic/resources/sonic_anim_lib.tres" id="7_3k1go"]
+[ext_resource type="AnimationLibrary" uid="uid://cvclfly2po1rk" path="res://fighters/sonic/animations/movement/aerial/chase/sonic_chase.tres" id="6_smc22"]
+[ext_resource type="AnimationLibrary" uid="uid://l8qhal0kllp8" path="res://fighters/sonic/animations/attack/ground/forward/atk_fwl/sonic_atk_fwl.tres" id="7_54jkw"]
+[ext_resource type="AnimationLibrary" uid="uid://mijkiaduxxn8" path="res://fighters/sonic/animations/movement/ground/turn/sonic_turn.tres" id="7_cxkcp"]
+[ext_resource type="AnimationLibrary" uid="uid://d0vr4ivesct3f" path="res://fighters/sonic/animations/attack/ground/neutral/atk_nt2/sonic_atk_nt2.tres" id="7_k44aa"]
+[ext_resource type="AnimationLibrary" uid="uid://bvqn070585gl6" path="res://fighters/sonic/animations/attack/aerial/neutral/atk_arn/sonic_atk_arn.tres" id="7_kx3vu"]
+[ext_resource type="AnimationLibrary" uid="uid://b7uklcamjcwx1" path="res://fighters/sonic/animations/movement/aerial/jump/sonic_jump.tres" id="7_or4nb"]
+[ext_resource type="AnimationLibrary" uid="uid://b0t187qhyfsnn" path="res://fighters/sonic/animations/movement/ground/walk/sonic_walk.tres" id="7_v76ad"]
+[ext_resource type="AnimationLibrary" uid="uid://i8552pp3d2al" path="res://fighters/sonic/animations/attack/ground/neutral/atk_nt3/sonic_atk_nt3.tres" id="8_jd1t6"]
 [ext_resource type="Script" uid="uid://dsmvur3qt2fh6" path="res://fighters/sonic/sonic_state_machine.gd" id="8_smc22"]
+[ext_resource type="AnimationLibrary" uid="uid://c6s8mvst0xeur" path="res://fighters/sonic/animations/movement/ground/dsh_gnd/sonic_dsh_gnd.tres" id="8_w13l2"]
+[ext_resource type="AnimationLibrary" uid="uid://bxcj8r0sxr8j1" path="res://fighters/sonic/animations/movement/ground/stop/sonic_stop.tres" id="9_3k1go"]
+[ext_resource type="AnimationLibrary" uid="uid://d2ox00yo405k7" path="res://fighters/sonic/animations/attack/aerial/upper/atk_aru/sonic_atk_aru.tres" id="9_b3vj7"]
+[ext_resource type="AnimationLibrary" uid="uid://bu5ix6270qs13" path="res://fighters/sonic/animations/movement/aerial/fal_nrm/sonic_fal_nrm.tres" id="9_kq4qv"]
+[ext_resource type="AnimationLibrary" uid="uid://cd34ut78la5hw" path="res://fighters/sonic/animations/movement/aerial/fal_fre/sonic_fal_fre.tres" id="9_py0ix"]
+[ext_resource type="AnimationLibrary" uid="uid://dlfgr5dgxq1l8" path="res://fighters/sonic/animations/attack/dunk/atk_dnk/sonic_atk_dnk.tres" id="10_b3vj7"]
+[ext_resource type="AnimationLibrary" uid="uid://ud8nssijim4b" path="res://fighters/sonic/animations/movement/ground/land/sonic_land.tres" id="10_w13l2"]
+[ext_resource type="AnimationLibrary" uid="uid://gw3q0wbhn40m" path="res://fighters/sonic/animations/attack/ground/upper/atk_upl/sonic_atk_upl.tres" id="11_54jkw"]
+[ext_resource type="AnimationLibrary" uid="uid://b0xupxd4ga0f2" path="res://fighters/sonic/animations/attack/ground/upper/atk_uph/sonic_atk_uph.tres" id="11_bya3k"]
+[ext_resource type="AnimationLibrary" uid="uid://cjtgqoh48cgg5" path="res://fighters/sonic/animations/defense/dodge/dge_fwd/sonic_dge_fwd.tres" id="20_ayrn1"]
+[ext_resource type="AnimationLibrary" uid="uid://de47c13falu3g" path="res://fighters/sonic/animations/damage/crash/floor/sonic_crash_floor.tres" id="20_dlkf3"]
+[ext_resource type="AnimationLibrary" uid="uid://bnqs01kd6e3cf" path="res://fighters/sonic/animations/damage/crash/wall/sonic_crash_wall.tres" id="21_5n836"]
+[ext_resource type="AnimationLibrary" uid="uid://dyiatbjd2w6vt" path="res://fighters/sonic/animations/damage/faint/sonic_faint.tres" id="25_h7g7s"]
+[ext_resource type="AnimationLibrary" uid="uid://uxcuf3d44de6" path="res://fighters/sonic/animations/grab/dash/sonic_grab_dash.tres" id="28_doerc"]
+[ext_resource type="AnimationLibrary" uid="uid://chlmm315w3j6i" path="res://fighters/sonic/animations/grab/hold/sonic_grab_hold.tres" id="29_8imgo"]
+[ext_resource type="AnimationLibrary" uid="uid://djgfari0tramt" path="res://fighters/sonic/animations/grab/idle/sonic_grab_idle.tres" id="30_bl28s"]
+[ext_resource type="AnimationLibrary" uid="uid://bd2oqt1wkfnji" path="res://fighters/sonic/animations/grab/pummel/sonic_grab_pml.tres" id="31_odj37"]
+[ext_resource type="AnimationLibrary" uid="uid://c8cr0ayb06vhk" path="res://fighters/sonic/animations/grab/pivot/sonic_grab_pvt.tres" id="32_8b5ml"]
+[ext_resource type="AnimationLibrary" uid="uid://b4l76iod76cvo" path="res://fighters/sonic/animations/getup/attack/sonic_gtp_atk.tres" id="33_atb43"]
+[ext_resource type="AnimationLibrary" uid="uid://dm4787frapolo" path="res://fighters/sonic/animations/getup/backward/sonic_gtp_bak.tres" id="34_12i31"]
+[ext_resource type="AnimationLibrary" uid="uid://dwhgqc0yo5ek" path="res://fighters/sonic/animations/getup/forward/sonic_gtp_fwd.tres" id="35_6l0rq"]
+[ext_resource type="AnimationLibrary" uid="uid://ctjlkfgmobf6q" path="res://fighters/sonic/animations/getup/neutral/sonic_gtp_ntl.tres" id="36_nxsnu"]
+[ext_resource type="AnimationLibrary" uid="uid://du2yf7hhu7y5n" path="res://fighters/sonic/animations/defense/guard/sonic_guard.tres" id="37_jvxdm"]
+[ext_resource type="AnimationLibrary" uid="uid://bi5yp1sg1nqpv" path="res://fighters/sonic/animations/defense/heal/sonic_heal.tres" id="38_bl28s"]
+[ext_resource type="AnimationLibrary" uid="uid://b3xavn1a2t5jo" path="res://fighters/sonic/animations/specials/aerial/power/forward/sonic_pwr_arf.tres" id="42_8b5ml"]
+[ext_resource type="AnimationLibrary" uid="uid://b51c7gjt0yfk5" path="res://fighters/sonic/animations/specials/aerial/power/neutral/sonic_pwr_arn.tres" id="43_atb43"]
+[ext_resource type="AnimationLibrary" uid="uid://c2qh0reay0k04" path="res://fighters/sonic/animations/specials/aerial/power/upper/sonic_pwr_aru.tres" id="44_k7rbc"]
+[ext_resource type="AnimationLibrary" uid="uid://bjnevkhis6cqs" path="res://fighters/sonic/animations/specials/ground/power/forward/sonic_pwr_gnf.tres" id="45_2ydch"]
+[ext_resource type="AnimationLibrary" uid="uid://cyf3se6tdt75u" path="res://fighters/sonic/animations/specials/ground/power/neutral/sonic_pwr_gnn.tres" id="46_kxcdo"]
+[ext_resource type="AnimationLibrary" uid="uid://d384wyuoe31gd" path="res://fighters/sonic/animations/specials/ground/power/upper/sonic_pwr_gnu.tres" id="47_20g2g"]
+[ext_resource type="AnimationLibrary" uid="uid://4tdycs6cnne5" path="res://fighters/sonic/animations/specials/ground/shot/forward/sonic_sht_gnf.tres" id="48_md31f"]
+[ext_resource type="AnimationLibrary" uid="uid://cyuybnbl7o16l" path="res://fighters/sonic/animations/specials/ground/shot/neutral/sonic_sht_gnn.tres" id="49_ieugj"]
+[ext_resource type="AnimationLibrary" uid="uid://cxvw8vcnmnary" path="res://fighters/sonic/animations/specials/ground/shot/upper/sonic_sht_gnu.tres" id="50_nuuli"]
+[ext_resource type="AnimationLibrary" uid="uid://cegqd4q0lro04" path="res://fighters/sonic/animations/damage/stun/heavy/sonic_stun_heavy.tres" id="53_2ydch"]
+[ext_resource type="AnimationLibrary" uid="uid://dac6ctox82l4b" path="res://fighters/sonic/animations/damage/stun/light/sonic_stun_light.tres" id="53_ov3dw"]
+[ext_resource type="AnimationLibrary" uid="uid://dbprfkrp42yr4" path="res://fighters/sonic/animations/damage/stun/recoil/sonic_stun_recoil.tres" id="55_20g2g"]
+[ext_resource type="AnimationLibrary" uid="uid://die46apy6h6de" path="res://fighters/sonic/animations/damage/stun/upper/sonic_stun_upper.tres" id="56_md31f"]
+[ext_resource type="AnimationLibrary" uid="uid://bpdqk1kqgxr5f" path="res://fighters/sonic/animations/tech/ground/backward/sonic_tec_bak.tres" id="57_r3tu1"]
+[ext_resource type="AnimationLibrary" uid="uid://0w1grs22tfrx" path="res://fighters/sonic/animations/tech/ground/forward/sonic_tec_fwd.tres" id="58_aceyh"]
+[ext_resource type="AnimationLibrary" uid="uid://xfkyfux5lf6y" path="res://fighters/sonic/animations/tech/ground/sonic_tec_gnd.tres" id="59_qnwcy"]
+[ext_resource type="AnimationLibrary" uid="uid://dgrj8ohqininx" path="res://fighters/sonic/animations/tech/ground/neutral/sonic_tec_ntl.tres" id="60_nmdpp"]
+[ext_resource type="AnimationLibrary" uid="uid://gcjcfaek4yfg" path="res://fighters/sonic/animations/tech/wall/sonic_tec_wal.tres" id="61_cj2bc"]
+[ext_resource type="AnimationLibrary" uid="uid://cppxeqyc3kvd8" path="res://fighters/sonic/animations/throw/back/sonic_throw_back.tres" id="62_aceyh"]
+[ext_resource type="AnimationLibrary" uid="uid://dxk7d00tfnual" path="res://fighters/sonic/animations/throw/down/sonic_thw_dwn.tres" id="62_nmdpp"]
+[ext_resource type="AnimationLibrary" uid="uid://s31gd8rfmk23" path="res://fighters/sonic/animations/throw/forward/sonic_thw_fwd.tres" id="63_cj2bc"]
+[ext_resource type="AnimationLibrary" uid="uid://bek7bdxeg2eir" path="res://fighters/sonic/animations/throw/upper/sonic_thw_upr.tres" id="64_hvkss"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_q2y22"]
 height = 1.52
@@ -28,9 +88,43 @@ shader = ExtResource("5_lbp1w")
 shader_parameter/color = Color(0, 0.2509804, 0.9098039, 0.5019608)
 shader_parameter/texture_alpha = ExtResource("4_67y5v")
 
+[sub_resource type="Animation" id="Animation_1k5qc"]
+length = 0.001
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpriteAnchor/BillboardAnim:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SpriteAnchor/BillboardAnim:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_67y5v"]
+_data = {
+&"RESET": SubResource("Animation_1k5qc")
+}
+
 [node name="Fighter" unique_id=1535971227 instance=ExtResource("1_v76ad")]
+floor_snap_length = 0.3
 script = ExtResource("2_cxkcp")
-fighter_data = "uid://dmu4k5t8fwr7e"
+fighter_data_path = "uid://dmu4k5t8fwr7e"
 
 [node name="Collbox" parent="." index="0" unique_id=1644590465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
@@ -39,12 +133,72 @@ shape = SubResource("CylinderShape3D_q2y22")
 [node name="BillboardAnim" parent="SpriteAnchor" parent_id_path=PackedInt32Array(872788722) index="0" unique_id=1037363561]
 material_override = SubResource("StandardMaterial3D_7xcmf")
 material_overlay = SubResource("ShaderMaterial_4gjej")
-texture_filter = 0
 sprite_frames = ExtResource("6_or4nb")
-animation = &"Idl"
+animation = &"idle"
 
-[node name="AnimationPlayer" parent="." index="4" unique_id=16981710]
-libraries/sonic_anim_lib = ExtResource("7_3k1go")
+[node name="NetworkAnimationPlayer" parent="." index="4" unique_id=16981710]
+libraries/ = SubResource("AnimationLibrary_67y5v")
+libraries/atk_ard = ExtResource("6_nyfx0")
+libraries/atk_arf = ExtResource("6_arxh7")
+libraries/atk_arn = ExtResource("7_kx3vu")
+libraries/atk_aru = ExtResource("9_b3vj7")
+libraries/atk_dnk = ExtResource("10_b3vj7")
+libraries/atk_dsh = ExtResource("6_iqbvo")
+libraries/atk_fwh = ExtResource("6_jc5ss")
+libraries/atk_fwl = ExtResource("7_54jkw")
+libraries/atk_nt1 = ExtResource("6_iom73")
+libraries/atk_nt2 = ExtResource("7_k44aa")
+libraries/atk_nt3 = ExtResource("8_jd1t6")
+libraries/atk_uph = ExtResource("11_bya3k")
+libraries/atk_upl = ExtResource("11_54jkw")
+libraries/chase = ExtResource("6_smc22")
+libraries/crash_floor = ExtResource("20_dlkf3")
+libraries/crash_wall = ExtResource("21_5n836")
+libraries/dge_fwd = ExtResource("20_ayrn1")
+libraries/dsh_air = ExtResource("6_3k1go")
+libraries/dsh_gnd = ExtResource("8_w13l2")
+libraries/faint = ExtResource("25_h7g7s")
+libraries/fal_fre = ExtResource("9_py0ix")
+libraries/fal_nrm = ExtResource("9_kq4qv")
+libraries/grab_dash = ExtResource("28_doerc")
+libraries/grab_hold = ExtResource("29_8imgo")
+libraries/grab_idle = ExtResource("30_bl28s")
+libraries/grab_pml = ExtResource("31_odj37")
+libraries/grab_pvt = ExtResource("32_8b5ml")
+libraries/gtp_atk = ExtResource("33_atb43")
+libraries/gtp_bak = ExtResource("34_12i31")
+libraries/gtp_fwd = ExtResource("35_6l0rq")
+libraries/gtp_ntl = ExtResource("36_nxsnu")
+libraries/guard = ExtResource("37_jvxdm")
+libraries/heal = ExtResource("38_bl28s")
+libraries/idle = ExtResource("6_lbp1w")
+libraries/jump = ExtResource("7_or4nb")
+libraries/land = ExtResource("10_w13l2")
+libraries/pwr_arf = ExtResource("42_8b5ml")
+libraries/pwr_arn = ExtResource("43_atb43")
+libraries/pwr_aru = ExtResource("44_k7rbc")
+libraries/pwr_gnf = ExtResource("45_2ydch")
+libraries/pwr_gnn = ExtResource("46_kxcdo")
+libraries/pwr_gnu = ExtResource("47_20g2g")
+libraries/sht_gnf = ExtResource("48_md31f")
+libraries/sht_gnn = ExtResource("49_ieugj")
+libraries/sht_gnu = ExtResource("50_nuuli")
+libraries/stop = ExtResource("9_3k1go")
+libraries/stun_heavy = ExtResource("53_2ydch")
+libraries/stun_light = ExtResource("53_ov3dw")
+libraries/stun_recoil = ExtResource("55_20g2g")
+libraries/stun_upper = ExtResource("56_md31f")
+libraries/tec_bak = ExtResource("57_r3tu1")
+libraries/tec_fwd = ExtResource("58_aceyh")
+libraries/tec_gnd = ExtResource("59_qnwcy")
+libraries/tec_ntl = ExtResource("60_nmdpp")
+libraries/tec_wal = ExtResource("61_cj2bc")
+libraries/thw_bak = ExtResource("62_aceyh")
+libraries/thw_dwn = ExtResource("62_nmdpp")
+libraries/thw_fwd = ExtResource("63_cj2bc")
+libraries/thw_upr = ExtResource("64_hvkss")
+libraries/turn = ExtResource("7_cxkcp")
+libraries/walk = ExtResource("7_v76ad")
 
 [node name="FighterStateMachine" parent="." index="5" unique_id=345778050]
 script = ExtResource("8_smc22")

@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://bi5yp1sg1nqpv"]
+
+[ext_resource type="Animation" uid="uid://rc7unnitujkc" path="res://fighters/sonic/animations/defense/heal/end.tres" id="1_pm8ss"]
+[ext_resource type="Animation" uid="uid://bwvvggl4yibcm" path="res://fighters/sonic/animations/defense/heal/loop.tres" id="2_65huq"]
+[ext_resource type="Animation" uid="uid://h5cvld8sqjuh" path="res://fighters/sonic/animations/defense/heal/start.tres" id="3_2m5qt"]
+
+[resource]
+_data = {
+&"end": ExtResource("1_pm8ss"),
+&"loop": ExtResource("2_65huq"),
+&"start": ExtResource("3_2m5qt")
+}

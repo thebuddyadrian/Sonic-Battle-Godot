@@ -1,0 +1,12 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://d384wyuoe31gd"]
+
+[ext_resource type="Animation" uid="uid://cpe6x4x252j3u" path="res://fighters/sonic/animations/specials/ground/power/upper/end.tres" id="1_uytn5"]
+[ext_resource type="Animation" uid="uid://0bcqkkndmk1r" path="res://fighters/sonic/animations/specials/ground/power/upper/loop.tres" id="2_ml5ct"]
+[ext_resource type="Animation" uid="uid://b2jtmi7henf0f" path="res://fighters/sonic/animations/specials/ground/power/upper/start.tres" id="3_77j1e"]
+
+[resource]
+_data = {
+&"end": ExtResource("1_uytn5"),
+&"loop": ExtResource("2_ml5ct"),
+&"start": ExtResource("3_77j1e")
+}

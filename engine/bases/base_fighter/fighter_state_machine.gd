@@ -13,14 +13,15 @@ var actions: Dictionary[String, FighterAction] = {}
 func _ready() -> void:
 	add_state("IDL", ["IDL", "TRN", "STP"])
 	add_state("WLK", ["SRT", "WLK", "TRN"])
+	add_state("DSH_GND")
 	add_state("JMP_SQT")
 	add_state("AIR", ["FAL_NRM", "FAL_FRE", "JMP_SHT", "JMP_FUL"])
-	add_state("AIR_ACT")
+	add_state("DSH_AIR")
 	add_state("LND")
-	add_state("DSH")
 	add_state("GRD")
 	add_state("HEL")
-	add_state("DGE_GND")
+	add_state("DGE_FWD")
+	add_state("DGE_BAK")
 	add_state("DGE_AIR")
 	add_state("CHS")
 	add_state("ATK_NT1")
@@ -36,7 +37,7 @@ func _ready() -> void:
 	add_state("ATK_ARN")
 	add_state("ATK_ARF")
 	add_state("ATK_ARU")
-	add_state("ATK_ARA")
+	add_state("ATK_ARD")
 	add_state("ATK_DNK")
 	add_state("GRB_IDL")
 	add_state("GRB_DSH")
@@ -98,8 +99,9 @@ func state_update(delta: float) -> void:
 	if brain.pause_dur > 0:
 		return
 	
-	brain.network_move_and_slide(SyncManager.tick_time)
+	brain.fixed_move_and_slide(SyncManager.tick_time)
 	brain.force_update_transform()
+	
 	if falling():
 		change_state(states.AIR, "FAL_NRM")
 		return
@@ -155,7 +157,7 @@ func state_update(delta: float) -> void:
 			match substate:
 				substates.IDL:
 					if substate_start():
-						brain.play_anim(&"Idl", true, Animation.LOOP_LINEAR)
+						brain.play_anim(&"idle/loop", true)
 					brain.walk(
 						Vector3.ZERO,
 						data.walk_speed,
@@ -170,8 +172,8 @@ func state_update(delta: float) -> void:
 						else:
 							change_state(states.WLK, "SRT")
 				substates.TRN:
-					#if substate_start():
-						#brain.play_anim(&"Trn", true)
+					if substate_start():
+						brain.play_anim(&"turn/idle", true)
 					brain.walk(
 						brain.move_input,
 						data.walk_start_speed,
@@ -195,7 +197,7 @@ func state_update(delta: float) -> void:
 							change_substate(substates.IDL)
 				substates.STP:
 					if substate_start():
-						brain.play_anim(&"Stp", true, Animation.LOOP_NONE)
+						brain.play_anim(&"stop/stop")
 					brain.walk(
 						Vector3.ZERO,
 						data.walk_speed,
@@ -238,7 +240,7 @@ func state_update(delta: float) -> void:
 			match substate:
 				substates.SRT:
 					if substate_start():
-						brain.play_section(&"Wlk", &"StartStart", &"StartEnd")
+						brain.play_anim(&"walk/start")
 					brain.walk(
 						brain.move_input,
 						data.walk_start_speed,
@@ -258,12 +260,12 @@ func state_update(delta: float) -> void:
 					if brain.is_turning:
 						change_state(states.IDL, "TRN")
 						return
-					if brain.sub_frame >= data.walk_startup_frames:
+					if brain.sub_frame >= data.walk_start_frames:
 						change_substate(substates.WLK)
 						return
 				substates.WLK:
 					if substate_start():
-						brain.play_section(&"Wlk", &"Loop", &"", false, Animation.LOOP_LINEAR)
+						brain.play_anim(&"walk/loop")
 					brain.walk(
 						brain.move_input,
 						data.walk_speed,
@@ -281,7 +283,7 @@ func state_update(delta: float) -> void:
 						return
 				substates.TRN:
 					if substate_start():
-						brain.play_anim(&"Pvt")
+						brain.play_anim(&"turn/walk")
 					brain.walk(
 						brain.move_input,
 						data.walk_start_speed,
@@ -312,7 +314,7 @@ func state_update(delta: float) -> void:
 				if brain.dash_buffer > 0:
 					brain.dash_buffer = 0
 					brain.jump(data.get_short_jump_force())
-					change_state(states.AIR_ACT)
+					change_state(states.DSH_AIR)
 					return
 				if brain.attack_buffer > 0:
 					if brain.buffered_attack_input_data.type == FighterBrain.AttackType.SPL:
@@ -350,7 +352,7 @@ func state_update(delta: float) -> void:
 				if (brain.jump_buffer > 0 || brain.dash_buffer > 0):
 					brain.jump_buffer = 0
 					brain.dash_buffer = 0
-					change_state(states.AIR_ACT)
+					change_state(states.DSH_AIR)
 					return
 				if brain.attack_buffer > 0:
 					if brain.buffered_attack_input_data.type == FighterBrain.AttackType.SPL:
@@ -376,9 +378,9 @@ func state_update(delta: float) -> void:
 						brain.land()
 						return
 					if substate_start():
-						brain.play_section(&"Jmp", &"", &"Loop", true, Animation.LOOP_LINEAR)
+						brain.play_anim(&"jump/loop")
 					elif brain.sub_frame == data.jump_short_frames_to_peak:
-						brain.play_section(&"Jmp", &"Apex", &"", true, Animation.LOOP_NONE)
+						brain.play_anim(&"jump/apex")
 					if brain.velocity.y <= 0.0:
 						change_substate(substates.FAL_NRM)
 				substates.JMP_FUL:
@@ -390,14 +392,14 @@ func state_update(delta: float) -> void:
 						brain.land()
 						return
 					if substate_start():
-						brain.play_section(&"Jmp", &"", &"Loop", true, Animation.LOOP_LINEAR)
+						brain.play_anim(&"jump/loop")
 					elif brain.sub_frame == data.jump_short_frames_to_peak:
-						brain.play_section(&"Jmp", &"Apex", &"", true, Animation.LOOP_NONE)
+						brain.play_anim(&"jump/apex")
 					if brain.velocity.y <= 0.0:
 						change_substate(substates.FAL_NRM)
 				substates.FAL_NRM:
 					if substate_start():
-						brain.play_anim(&"FalNrm", true, Animation.LOOP_LINEAR)
+						brain.play_anim(&"fal_nrm/start")
 					brain.apply_gravity(
 						delta,
 						data.get_fast_fall_gravity() if brain.fast_falling else data.get_fall_gravity(),
@@ -408,7 +410,7 @@ func state_update(delta: float) -> void:
 						return
 				substates.FAL_FRE:
 					if substate_start():
-						brain.play_anim(&"FalFre", true, Animation.LOOP_LINEAR)
+						brain.play_anim(&"fal_fre/start")
 					brain.apply_gravity(
 						delta,
 						data.get_fast_fall_gravity() if brain.fast_falling else data.get_fall_gravity(),
@@ -417,7 +419,7 @@ func state_update(delta: float) -> void:
 					if brain.on_floor:
 						brain.land(data.land_hard_lag)
 						return
-		states.AIR_ACT:
+		states.DSH_AIR:
 			if actions.has('dsh_air'):
 				actions.dsh_air.update(delta)
 			else:
@@ -426,7 +428,7 @@ func state_update(delta: float) -> void:
 			brain.walk(Vector3.ZERO, data.walk_speed, 0.0, brain.land_decel, delta)
 			if brain.frame >= brain.land_lag:
 				if brain.frame == brain.land_lag:
-					brain.play_section(&"Lnd", &"End", &"")
+					brain.play_anim(&"land/end")
 				if input_jump(): return
 				if input_dash(): return
 				if brain.attack_buffer > 0:
@@ -454,7 +456,7 @@ func state_update(delta: float) -> void:
 				if brain.frame >= brain.land_lag+3:
 					change_state(states.IDL, "IDL")
 					return
-		states.DSH:
+		states.DSH_GND:
 			if actions.has('dsh_gnd'):
 				actions.dsh_gnd.update(delta)
 			else:
@@ -462,7 +464,7 @@ func state_update(delta: float) -> void:
 		states.GRD:
 			if brain.frame <= 2:
 				if brain.dodge_dir_buffer > 0 && brain.move_input_raw.length() > PlayerInput.DEADZONE:
-					change_state(states.DGE_GND)
+					change_state(states.DGE_FWD)
 					return
 			if actions.has('def_grd'):
 				actions.def_grd.update(delta)
@@ -477,8 +479,6 @@ func state_update(delta: float) -> void:
 						change_substate(substates.ACT)
 					return
 				substates.ACT:
-					brain.health += data.heal_hp_rate*delta
-					brain.hgauge += data.heal_hg_rate*delta
 					if brain.sub_frame >= 20:
 						if brain.local_input.get("guard", PlayerInput.ButtonState.NOT_PRESSED) == PlayerInput.ButtonState.NOT_PRESSED:
 							#brain.play_anim("HelEnd")
@@ -488,11 +488,14 @@ func state_update(delta: float) -> void:
 					if brain.sub_frame >= data.heal_endlag_frames:
 						change_state(states.IDL, "IDL")
 					return
-		states.DGE_GND:
-			if actions.has('dge_gnd'):
-				actions.dge_gnd.update(delta)
-			else:
-				change_state(states.IDL)
+		states.DGE_SPT:
+			pass
+		states.DGE_FWD:
+			pass
+		states.DGE_BAK:
+			pass
+		states.DGE_AIR:
+			pass
 		states.ATK_NT1:
 			if brain.frame <= 2:
 				if input_jump():
@@ -619,9 +622,9 @@ func state_update(delta: float) -> void:
 				actions.atk_aru.update(delta)
 			else:
 				change_state(states.IDL)
-		states.ATK_ARA:
-			if actions.has('atk_ara'):
-				actions.atk_ara.update(delta)
+		states.ATK_ARD:
+			if actions.has('atk_ard'):
+				actions.atk_ard.update(delta)
 			else:
 				change_state(states.IDL)
 		states.ATK_DNK:
@@ -810,7 +813,7 @@ func state_update(delta: float) -> void:
 				return
 			elif brain.frame >= brain.stun:
 				if brain.frame == brain.stun:
-					brain.play_section(&"StnHit", &"End", &"", true)
+					brain.play_anim(&"stun_light/end")
 				if brain.frame >= brain.stun+5:
 					change_state(states.IDL, "IDL")
 					return
@@ -883,12 +886,12 @@ func state_update(delta: float) -> void:
 		states.LNC_HVY:
 			brain.chase_window = FighterBrain.CHASE_WINDOW_FRAMES
 			if brain.frame == 6:
-				brain.play_section(&"StnHvy", &"Loop", &"", true, Animation.LoopMode.LOOP_LINEAR)
+				brain.play_anim(&"stun_heavy/loop")
 			if brain.on_wall:
 				if round(brain.move_input) == round(brain.wall_normal):
 					change_state(states.TEC_WAL)
 					return
-				brain.health -= 15.0
+				brain.health -= 15
 				brain.chase_window = 0
 				brain.chase_target = null
 				brain.velocity = Vector3.ZERO
@@ -939,7 +942,7 @@ func state_update(delta: float) -> void:
 			if brain.frame >= brain.stun:
 				change_state(states.AIR, "FAL_NRM")
 			if brain.frame == brain.stun-8:
-				brain.play_section(&"StnUpr", &"Apex", &"", true)
+				brain.play_anim(&"stun_upper/apex")
 			brain.apply_gravity(delta, FighterData.get_gravity(brain.knockback.y, brain.stun))
 		states.LNC_DNK:
 			var substates: Dictionary[String, int] = get_substates()
@@ -962,7 +965,7 @@ func state_update(delta: float) -> void:
 		states.CRS_WAL:
 			if brain.frame == 15:
 				brain.velocity = brain.knockback
-				brain.play_section(&"CrsWal", &"Apex", &"")
+				brain.play_anim(&"crash_wall/apex")
 			elif brain.frame > 15:
 				if brain.velocity.y > 0.0:
 					brain.apply_gravity(delta, -60.0)
@@ -1023,90 +1026,103 @@ func enter_state(new_state: int, old_state: int) -> void:
 	brain.reset_frames()
 	match new_state:
 		states.IDL:
-			pass
+			brain.snap_to_floor = true
 		states.WLK:
-			pass
-		states.DSH:
+			brain.snap_to_floor = true
+		states.DSH_GND:
 			if actions.has('dsh_gnd'):
 				actions.dsh_gnd.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.JMP_SQT:
-			brain.play_anim(&"JmpSqt", true)
+			brain.snap_to_floor = true
+			brain.play_anim(&"jump/squat", true)
 		states.AIR:
-			pass
-		states.AIR_ACT:
-			if actions.dsh_air.get("uses") != null:
-				actions.dsh_air.uses += 1
+			brain.snap_to_floor = false
+		states.DSH_AIR:
+			brain.snap_to_floor = false
 			if actions.has('dsh_air'):
+				if actions.dsh_air.get("uses") != null:
+					actions.dsh_air.uses += 1
 				actions.dsh_air.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.LND:
-			brain.play_section(&"Lnd", &"", &"Land")
+			brain.snap_to_floor = true
+			brain.play_anim(&"land/start")
 		states.GRD:
+			brain.snap_to_floor = true
 			if actions.has('def_grd'):
 				actions.def_grd.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.HEL:
-			brain.play_section(&"Hel", &"Startup", &"LoopStart")
+			brain.snap_to_floor = true
+			brain.play_anim(&"heal/start")
 			if actions.has('def_hel'):
 				actions.def_hel.start(old_state)
 			else:
 				change_state(states.IDL)
-		states.DGE_GND:
-			brain.dodge_input = brain.input_raw_to_world(brain.last_move_input_raw)
-			brain.update_facing_dir(brain.dodge_input)
-			if actions.has('dge_gnd'):
-				actions.dge_gnd.start(old_state)
-			else:
-				change_state(states.IDL)
+		states.DGE_SPT:
+			brain.snap_to_floor = true
+		states.DGE_FWD:
+			brain.snap_to_floor = true
+			#brain.dodge_input = brain.input_raw_to_world(brain.last_move_input_raw)
+			#brain.update_facing_dir(brain.dodge_input)
+		states.DGE_BAK:
+			brain.snap_to_floor = true
 		states.DGE_AIR:
-			if actions.has('dge_air'):
-				actions.dge_air.start(old_state)
-			else:
-				change_state(states.IDL)
+			brain.snap_to_floor = false
 		states.ATK_NT1:
+			brain.snap_to_floor = true
 			if actions.has('atk_nt1'):
 				actions.atk_nt1.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_NT2:
+			brain.snap_to_floor = true
 			if actions.has('atk_nt2'):
 				actions.atk_nt2.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_NT3:
+			brain.snap_to_floor = true
 			if actions.has('atk_nt3'):
 				actions.atk_nt3.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_FWC:
-			brain.play_anim(&"AtkFwC", true, Animation.LOOP_NONE)
+			brain.snap_to_floor = true
+			brain.play_anim(&"atk_fwh/charge")
 		states.ATK_FWL:
+			brain.snap_to_floor = true
 			if actions.has('atk_fwl'):
 				actions.atk_fwl.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_FWH:
+			brain.snap_to_floor = true
 			if actions.has('atk_fwh'):
 				actions.atk_fwh.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_UPC:
-			brain.play_anim(&"AtkUpC", true, Animation.LOOP_NONE)
+			brain.snap_to_floor = true
+			brain.play_anim(&"atk_uph/charge")
 		states.ATK_UPL:
+			brain.snap_to_floor = true
 			if actions.has('atk_upl'):
 				actions.atk_upl.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_UPH:
+			brain.snap_to_floor = true
 			if actions.has('atk_uph'):
 				actions.atk_uph.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_ARN:
+			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
 			if actions.atk_arn.get("uses") != null:
@@ -1116,6 +1132,7 @@ func enter_state(new_state: int, old_state: int) -> void:
 			else:
 				change_state(states.IDL)
 		states.ATK_ARF:
+			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
 			if actions.atk_arf.get("uses") != null:
@@ -1125,6 +1142,7 @@ func enter_state(new_state: int, old_state: int) -> void:
 			else:
 				change_state(states.IDL)
 		states.ATK_ARU:
+			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
 			if actions.atk_aru.get("uses") != null:
@@ -1133,13 +1151,14 @@ func enter_state(new_state: int, old_state: int) -> void:
 				actions.atk_aru.start(old_state)
 			else:
 				change_state(states.IDL)
-		states.ATK_ARA:
+		states.ATK_ARD:
+			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
-			if actions.atk_ara.get("uses") != null:
-				actions.atk_ara.uses += 1
-			if actions.has('atk_ara'):
-				actions.atk_ara.start(old_state)
+			if actions.atk_ard.get("uses") != null:
+				actions.atk_ard.uses += 1
+			if actions.has('atk_ard'):
+				actions.atk_ard.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.ATK_DSH:
@@ -1148,6 +1167,7 @@ func enter_state(new_state: int, old_state: int) -> void:
 			else:
 				change_state(states.IDL)
 		states.ATK_DNK:
+			brain.snap_to_floor = false
 			brain.chase_target = null
 			brain.chase_window = 0
 			if actions.has('atk_dnk'):
@@ -1155,17 +1175,20 @@ func enter_state(new_state: int, old_state: int) -> void:
 			else:
 				change_state(states.IDL)
 		states.GRB_IDL:
+			brain.snap_to_floor = true
 			if actions.has('grb_idl'):
 				actions.grb_idl.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.GRB_DSH:
+			brain.snap_to_floor = true
 			if actions.has('grb_dsh'):
 				actions.grb_dsh.start(old_state)
 			else:
 				change_state(states.IDL)
 		states.GRB_HLD:
-			brain.play_anim("GrbHld")
+			brain.snap_to_floor = true
+			brain.play_anim(&"grab_hold/grab_hold")
 		states.THW_FWD:
 			actions.thw_fwd.start(old_state)
 		states.THW_BAK:
@@ -1211,51 +1234,55 @@ func enter_state(new_state: int, old_state: int) -> void:
 		states.TRP_ARU:
 			actions.trp_aru.start(old_state)
 		states.CHS:
-			brain.play_anim(&"Chs", true, Animation.LOOP_NONE)
+			brain.play_anim(&"chase/loop")
 		states.STN_HIT:
-			brain.play_section(&"StnHit", &"", &"Stun", true)
+			brain.play_anim(&"stun_light/start", true)
 			if !brain.on_floor:
 				if brain.knockback.y == 0.0:
 					brain.velocity.y = 12.0
 		states.STN_BLK:
-			brain.play_anim(&"StnBlk", true)
+			pass
+			#brain.play_anim(&"StnBlk", true)
 		states.STN_BRK:
+			pass
 			#brain.play_anim("StnBrk", true)
-			brain.play_anim(&"StnBlk", true)
+			#brain.play_anim(&"StnBlk", true)
 		states.STN_GRB:
 			#brain.play_anim("StnGrb", true)
-			brain.play_section(&"StnHit", &"", &"Stun", true)
+			brain.play_anim(&"stun_light/start", true)
 			brain.velocity = Vector3.ZERO
 		states.LNC_NML:
-			brain.play_section(&"StnHit", &"", &"Stun", true)
+			brain.play_anim(&"stun_light/start", true)
 		states.LNC_HVY:
-			brain.play_section(&"StnHvy", &"", &"Loop", true, Animation.LoopMode.LOOP_NONE)
+			brain.play_anim(&"stun_heavy/start", true)
 		states.LNC_UPR:
-			brain.play_section(&"StnUpr", &"", &"Loop", true, Animation.LOOP_LINEAR)
+			brain.play_anim(&"stun_upper/loop", true)
 		states.LNC_DNK:
-			brain.play_section(&"StnHit", &"", &"Stun", true)
+			brain.play_anim(&"stun_light/start", true)
 		states.CRS_WAL:
-			brain.play_section(&"CrsWal", &"", &"Loop", true, Animation.LOOP_LINEAR)
+			brain.play_anim(&"crash_wall/loop")
 		states.CRS_FLR:
-			brain.play_anim(&"CrsFlr", true)
+			brain.play_anim(&"crash_floor/loop", true)
 		states.TEC_NTL:
-			brain.play_anim(&"TecNtl")
+			brain.play_anim(&"tec_ntl/tec_ntl")
 		states.TEC_FWD:
-			brain.play_anim(&"TecFlr")
+			brain.play_anim(&"tec_fwd/tec_fwd")
 		states.TEC_BAK:
-			brain.play_anim(&"TecBak")
+			brain.play_anim(&"tec_bak/tec_bak")
 		states.TEC_WAL:
-			brain.play_anim(&"TecWal")
+			brain.play_anim(&"tec_wal/tec_wal")
 		states.FNT:
 			brain.velocity.x = 0.0
 			brain.velocity.z = 0.0
-			brain.play_anim(&"Fnt")
+			brain.play_anim(&"faint/faint")
 		states.GTP_NTL:
-			brain.play_anim(&"GtpNtl")
+			brain.play_anim(&"gtp_ntl/gtp_ntl")
 		states.GTP_FWD:
-			brain.play_anim(&"GtpFwd")
+			brain.play_anim(&"gtp_fwd/gtp_fwd")
 		states.GTP_BAK:
-			brain.play_anim(&"GtpBak")
+			brain.play_anim(&"gtp_bak/gtp_bak")
+		states.GTP_ATK:
+			brain.play_anim(&"gtp_atk/gtp_atk")
 
 func exit_state(old_state: int, new_state: int) -> void:
 	#TODO - Rearrange states
@@ -1264,13 +1291,13 @@ func exit_state(old_state: int, new_state: int) -> void:
 			pass
 		states.WLK:
 			pass
-		states.DSH:
+		states.DSH_GND:
 			actions.dsh_gnd.end(new_state)
 		states.JMP_SQT:
 			pass
 		states.AIR:
 			if new_state == states.LND: brain.fast_falling = false
-		states.AIR_ACT:
+		states.DSH_AIR:
 			if new_state == states.LND: brain.fast_falling = false
 			actions.dsh_air.end(new_state)
 		states.LND:
@@ -1279,12 +1306,15 @@ func exit_state(old_state: int, new_state: int) -> void:
 			actions.def_grd.end(new_state)
 		states.HEL:
 			pass
-		states.DGE_GND:
-			actions.dge_gnd.end(new_state)
+		states.DGE_SPT:
+			pass
+		states.DGE_FWD:
+			pass
+		states.DGE_BAK:
+			pass
 		states.DGE_AIR:
 			if new_state == states.LND:
 				brain.fast_falling = false
-			actions.dge_air.end(new_state)
 		states.ATK_NT1:
 			reset_jab(new_state)
 			actions.atk_nt1.end(new_state)
@@ -1320,10 +1350,10 @@ func exit_state(old_state: int, new_state: int) -> void:
 			if new_state == states.LND:
 				brain.fast_falling = false
 			actions.atk_aru.end(new_state)
-		states.ATK_ARA:
+		states.ATK_ARD:
 			if new_state == states.LND:
 				brain.fast_falling = false
-			actions.atk_ara.end(new_state)
+			actions.atk_ard.end(new_state)
 		states.ATK_DNK:
 			if new_state == states.LND:
 				brain.fast_falling = false
@@ -1465,10 +1495,10 @@ func reset_jab(new_state: int) -> void:
 
 func falling() -> bool:
 	return ![
-		states.DSH,
+		states.DSH_GND,
 		states.CHS,
 		states.AIR,
-		states.AIR_ACT,
+		states.DSH_AIR,
 		states.ATK_NT1,
 		states.ATK_NT2,
 		states.ATK_NT3,
@@ -1482,7 +1512,7 @@ func falling() -> bool:
 		states.ATK_ARN,
 		states.ATK_ARF,
 		states.ATK_ARU,
-		states.ATK_ARA,
+		states.ATK_ARD,
 		states.ATK_DNK,
 		states.THW_FWD,
 		states.THW_BAK,
@@ -1531,7 +1561,7 @@ func attacking() -> Array:
 	states.ATK_ARF,
 	states.ATK_ARU,
 	states.ATK_DSH,
-	states.ATK_ARA,
+	states.ATK_ARD,
 	states.ATK_DNK,
 	states.PWR_NTL,
 	states.PWR_FWD,
@@ -1578,7 +1608,7 @@ func input_jump() -> bool:
 func input_dash() -> bool:
 	if brain.dash_buffer > 0:
 		brain.dash_buffer = 0
-		change_state(states.DSH)
+		change_state(states.DSH_GND)
 		return true
 	return false
 
@@ -1620,7 +1650,7 @@ func input_dodge(aerial: bool = false) -> bool:
 		if aerial:
 			change_state(states.DGE_AIR)
 		else:
-			change_state(states.DGE_GND)
+			change_state(states.DGE_FWD)
 		return true
 	return false
 

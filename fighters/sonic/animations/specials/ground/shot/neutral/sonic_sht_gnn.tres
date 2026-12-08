@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cyuybnbl7o16l"]
+
+[ext_resource type="Animation" uid="uid://o5glmr0t1i1w" path="res://fighters/sonic/animations/specials/ground/shot/neutral/sht_gnn.tres" id="1_28vjt"]
+
+[resource]
+_data = {
+&"sht_gnn": ExtResource("1_28vjt")
+}

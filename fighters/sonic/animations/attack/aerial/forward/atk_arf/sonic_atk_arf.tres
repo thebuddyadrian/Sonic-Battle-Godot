@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dyi0uq1t7jxup"]
+
+[ext_resource type="Animation" uid="uid://cyabyphmmu375" path="res://fighters/sonic/animations/attack/aerial/forward/atk_arf/atk_arf.tres" id="1_tnfpo"]
+
+[resource]
+_data = {
+&"atk_arf": ExtResource("1_tnfpo")
+}

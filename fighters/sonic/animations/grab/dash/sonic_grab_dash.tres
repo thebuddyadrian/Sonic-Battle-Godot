@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://uxcuf3d44de6"]
+
+[ext_resource type="Animation" uid="uid://c02wsl8k1nkst" path="res://fighters/sonic/animations/grab/dash/grab_dash.tres" id="1_cfa0c"]
+
+[resource]
+_data = {
+&"grab_dash": ExtResource("1_cfa0c")
+}

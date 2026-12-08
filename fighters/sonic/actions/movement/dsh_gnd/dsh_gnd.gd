@@ -6,6 +6,7 @@ func wake() -> void:
 
 func start(old_state: int) -> void:
 	super(old_state)
+	brain.snap_to_floor = false
 	brain.play_section(&"Dsh", &"", &"Loop", true, Animation.LOOP_NONE)
 	if brain.move_input_raw.length() > PlayerInput.DEADZONE:
 		brain.update_facing_dir(brain.move_input)

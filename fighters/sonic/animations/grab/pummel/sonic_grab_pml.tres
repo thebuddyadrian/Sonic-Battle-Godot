@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://bd2oqt1wkfnji"]
+
+[ext_resource type="Animation" uid="uid://oy5mthomsrqq" path="res://fighters/sonic/animations/grab/pummel/grab_pml.tres" id="1_t4uj1"]
+
+[resource]
+_data = {
+&"grab_pml": ExtResource("1_t4uj1")
+}

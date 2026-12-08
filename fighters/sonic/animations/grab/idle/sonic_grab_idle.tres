@@ -1,0 +1,8 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://djgfari0tramt"]
+
+[ext_resource type="Animation" uid="uid://c5xooswkgfg7d" path="res://fighters/sonic/animations/grab/idle/grab_idle.tres" id="1_q4afa"]
+
+[resource]
+_data = {
+&"grab_idle": ExtResource("1_q4afa")
+}
