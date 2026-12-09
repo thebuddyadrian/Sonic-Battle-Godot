@@ -1,3 +1,4 @@
+@tool
 class_name FighterBrain extends EntityBody
 
 
@@ -67,7 +68,10 @@ enum SpriteModes{
 }
 
 
-@export_file("*_data.tres") var fighter_data_path: String
+@export_file("*_data.tres") var fighter_data_path: String:
+	set(value):
+		fighter_data_path = value
+		notify_property_list_changed()
 @export var player_id: int
 @export var player_name: String
 @export var control_mode: ControlModes = ControlModes.INP_PLR
@@ -151,48 +155,30 @@ signal kod
 
 
 func _ready() -> void:
-	data = ResourceLoader.load(fighter_data_path)
-	sm.data = data
-	for property in data.get_property_list():
-		if data.get(property.name):
-			if property.name.begins_with("anim_"):
-				var anim_name: StringName = property.name.erase(0, 5)
-				if !anim_player.has_animation_library(anim_name):
-					anim_player.add_animation_library(anim_name, data.get(property.name))
-			elif property.name.begins_with("act_"):
-				var action: FighterAction = ResourceLoader.load(data.get(property.name))
-				sm.actions[property.name.erase(0, 4)] = action
-	data.combat_base_hurtbox.weight = data.combat_weight
-	data.combat_base_hurtbox.defense = data.combat_def
-	health = data.combat_max_hp
-	hurtbox = HurtboxArea.new(data.combat_base_hurtbox, self)
-	sm.wake()
+	if !Engine.is_editor_hint():
+		data = ResourceLoader.load(fighter_data_path)
+		sm.data = data
+		for property in data.get_property_list():
+			if data.get(property.name):
+				if property.name.begins_with("anim_"):
+					var anim_name: StringName = property.name.trim_prefix("anim_")
+					if !anim_player.has_animation_library(anim_name):
+						anim_player.add_animation_library(anim_name, data.get(property.name))
+				elif property.name.begins_with("act_"):
+					var action: FighterAction = ResourceLoader.load(data.get(property.name))
+					sm.actions[property.name.trim_prefix("act_")] = action
+		data.combat_base_hurtbox.weight = data.combat_weight
+		data.combat_base_hurtbox.defense = data.combat_def
+		health = data.combat_max_hp
+		hurtbox = HurtboxArea.new(data.combat_base_hurtbox, self)
+		sm.wake()
+		setup_animations()
 	#hurtbox.reflector_entered.connect(_on_reflect)
 
-#func _unhandled_input(event: InputEvent) -> void:
-	#if IS_CLIENTSIDE:
-		#if event.is_action_pressed(&"Jump"):
-			#on_jump_press()
-		#
-		#if event.is_action_pressed(&"Guard"):
-			#on_guard_press()
-		#
-		#if event.is_action_pressed(&"Grab"):
-			#on_grab_press()
-		#
-		#if event.is_action_pressed(&"Dash"):
-			#on_dash_press()
-		#
-		#get_atk_input(event)
-		#
-		#if event.is_action_pressed(&"Special"):
-			#on_attack_press(AttackType.SPL, attack_input, InputMethod.DIR)
-		#
-		#if event.is_action_pressed(&"Swap"):
-			#if ground_special == SpecialType.PWR:
-				#ground_special = SpecialType.SHT
-			#else:
-				#ground_special = SpecialType.PWR
+func setup_animations() -> void:
+	anim_player.animation_set_next(&"fal_nrm/start", &"fal_nrm/loop")
+	anim_player.animation_set_next(&"fal_fre/start", &"fal_fre/loop")
+	
 
 func _get_local_input() -> Dictionary:
 	var move_vector = get_joy_input(Input.get_vector(&"MoveLeft", &"MoveRight", &"MoveUp", &"MoveDown"))
@@ -504,10 +490,6 @@ func update(delta: float) -> void:
 		#data.fall_max_speed
 		#)
 	#
-	if jump_buffer > 0:
-		if on_floor:
-			jump_buffer = 0
-			jump(data.get_full_jump_force())
 	
 	sprite.flipped = global_facing_dir_h <= 0.0
 	update_self(delta)

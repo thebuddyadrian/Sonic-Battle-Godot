@@ -10,6 +10,8 @@ var chase_pos: Vector3
 
 var actions: Dictionary[String, FighterAction] = {}
 
+var on_land_actions: Array[FighterAction] = []
+
 func _ready() -> void:
 	add_state("IDL", ["IDL", "TRN", "STP"])
 	add_state("WLK", ["SRT", "WLK", "TRN"])
@@ -87,8 +89,11 @@ func _ready() -> void:
 
 func wake() -> void:
 	for action_name in actions:
-		actions[action_name].brain = brain
-		actions[action_name].wake()
+		var action: FighterAction = actions[action_name]
+		action.brain = brain
+		action.wake()
+		if action.has_method("on_land"):
+			on_land_actions.append(action)
 
 func global_state_update(delta: float) -> void:
 	brain.update_freeze(delta)
@@ -393,7 +398,7 @@ func state_update(delta: float) -> void:
 						return
 					if substate_start():
 						brain.play_anim(&"jump/loop")
-					elif brain.sub_frame == data.jump_short_frames_to_peak:
+					elif brain.sub_frame == data.jump_full_frames_to_peak-6:
 						brain.play_anim(&"jump/apex")
 					if brain.velocity.y <= 0.0:
 						change_substate(substates.FAL_NRM)
@@ -1050,6 +1055,8 @@ func enter_state(new_state: int, old_state: int) -> void:
 		states.LND:
 			brain.snap_to_floor = true
 			brain.play_anim(&"land/start")
+			for action in on_land_actions:
+				action.call("on_land")
 		states.GRD:
 			brain.snap_to_floor = true
 			if actions.has('def_grd'):

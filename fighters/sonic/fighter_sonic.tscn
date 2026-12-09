@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dpysne3nmcap1"]
 
 [ext_resource type="PackedScene" uid="uid://cwr3ph7e6g1hq" path="res://engine/bases/base_fighter/fighter_base.tscn" id="1_v76ad"]
-[ext_resource type="Script" uid="uid://ckdrwjyw4ibp0" path="res://fighters/sonic/sonic_brain.gd" id="2_cxkcp"]
 [ext_resource type="Texture2D" uid="uid://d2hfvlr1paroj" path="res://fighters/sonic/sprites/SonicSpriteSheet.png" id="4_67y5v"]
 [ext_resource type="Shader" uid="uid://blv5m2gdcne5m" path="res://engine/assets/shaders/player/player_highlight.gdshader" id="5_lbp1w"]
 [ext_resource type="AnimationLibrary" uid="uid://gym8ra3xeb3q" path="res://fighters/sonic/animations/movement/aerial/dsh_air/sonic_dsh_air.tres" id="6_3k1go"]
@@ -20,7 +19,6 @@
 [ext_resource type="AnimationLibrary" uid="uid://b7uklcamjcwx1" path="res://fighters/sonic/animations/movement/aerial/jump/sonic_jump.tres" id="7_or4nb"]
 [ext_resource type="AnimationLibrary" uid="uid://b0t187qhyfsnn" path="res://fighters/sonic/animations/movement/ground/walk/sonic_walk.tres" id="7_v76ad"]
 [ext_resource type="AnimationLibrary" uid="uid://i8552pp3d2al" path="res://fighters/sonic/animations/attack/ground/neutral/atk_nt3/sonic_atk_nt3.tres" id="8_jd1t6"]
-[ext_resource type="Script" uid="uid://dsmvur3qt2fh6" path="res://fighters/sonic/sonic_state_machine.gd" id="8_smc22"]
 [ext_resource type="AnimationLibrary" uid="uid://c6s8mvst0xeur" path="res://fighters/sonic/animations/movement/ground/dsh_gnd/sonic_dsh_gnd.tres" id="8_w13l2"]
 [ext_resource type="AnimationLibrary" uid="uid://bxcj8r0sxr8j1" path="res://fighters/sonic/animations/movement/ground/stop/sonic_stop.tres" id="9_3k1go"]
 [ext_resource type="AnimationLibrary" uid="uid://d2ox00yo405k7" path="res://fighters/sonic/animations/attack/aerial/upper/atk_aru/sonic_atk_aru.tres" id="9_b3vj7"]
@@ -123,8 +121,7 @@ _data = {
 
 [node name="Fighter" unique_id=1535971227 instance=ExtResource("1_v76ad")]
 floor_snap_length = 0.3
-script = ExtResource("2_cxkcp")
-fighter_data_path = "uid://dmu4k5t8fwr7e"
+fighter_data_path = "uid://dmkk58lsrsq50"
 
 [node name="Collbox" parent="." index="0" unique_id=1644590465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
@@ -199,6 +196,3 @@ libraries/thw_fwd = ExtResource("63_cj2bc")
 libraries/thw_upr = ExtResource("64_hvkss")
 libraries/turn = ExtResource("7_cxkcp")
 libraries/walk = ExtResource("7_v76ad")
-
-[node name="FighterStateMachine" parent="." index="5" unique_id=345778050]
-script = ExtResource("8_smc22")

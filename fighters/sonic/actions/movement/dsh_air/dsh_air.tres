@@ -1,5 +1,6 @@
 [gd_resource type="Resource" format=3 uid="uid://b0yj647y025nq"]
 
+[ext_resource type="AnimationLibrary" uid="uid://gym8ra3xeb3q" path="res://fighters/sonic/animations/movement/aerial/dsh_air/sonic_dsh_air.tres" id="1_gch84"]
 [ext_resource type="Script" uid="uid://b1l4tufitttqq" path="res://engine/data_types/grabbox_data.gd" id="1_rm2ak"]
 [ext_resource type="Script" uid="uid://rkkxdvstbqhq" path="res://engine/data_types/guardbox_data.gd" id="2_gch84"]
 [ext_resource type="Script" uid="uid://cf1mhd3sjqm8" path="res://engine/data_types/hitbox_group.gd" id="3_htoy8"]
@@ -8,4 +9,5 @@
 
 [resource]
 script = ExtResource("5_rm2ak")
+anim_lib = ExtResource("1_gch84")
 metadata/_custom_type_script = "uid://c5r5s7yeui30f"

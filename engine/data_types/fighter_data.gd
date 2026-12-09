@@ -154,127 +154,256 @@ class_name FighterData extends Resource
 @export_group("Actions", "act")
 #region MOVEMENT
 @export_subgroup("Dash", "act_dsh")
-@export_file("*.tres") var act_dsh_gnd: String
-@export_file("*.tres") var act_dsh_air: String
+@export_file("*.tres") var act_dsh_gnd: String:
+	set(value):
+		act_dsh_gnd = value
+		notify_property_list_changed()
+@export_file("*.tres") var act_dsh_air: String:
+	set(value):
+		act_dsh_air = value
+		notify_property_list_changed()
 #endregion
 #region GROUND ATTACKS
 @export_subgroup("Attacks")
 @export_subgroup("Attacks/Ground")
 @export_subgroup("Attacks/Ground/Neutral", "act_atk_nt")
-@export_file("*.tres") var act_atk_nt1: String
-@export_file("*.tres") var act_atk_nt2: String
-@export_file("*.tres") var act_atk_nt3: String
+@export_file("*.tres") var act_atk_nt1: String:
+	set(value):
+		act_atk_nt1 = value
+		notify_property_list_changed()
+@export_file("*.tres") var act_atk_nt2: String:
+	set(value):
+		act_atk_nt2 = value
+		notify_property_list_changed()
+@export_file("*.tres") var act_atk_nt3: String:
+	set(value):
+		act_atk_nt3 = value
+		notify_property_list_changed()
 @export_subgroup("Attacks/Ground/Forward", "act_atk_fw")
 @export_file("*.tres") var act_atk_fwl: String:
+	set(value):
+		act_atk_fwl = value
+		notify_property_list_changed()
 	get():
 		return act_atk_fwh if !act_atk_fwl else act_atk_fwl
-@export_file("*.tres") var act_atk_fwh: String
+@export_file("*.tres") var act_atk_fwh: String:
+	set(value):
+		act_atk_fwh = value
+		notify_property_list_changed()
 @export_subgroup("Attacks/Ground/Upper", "act_atk_up")
 @export_file("*.tres") var act_atk_upl: String:
+	set(value):
+		act_atk_upl = value
+		notify_property_list_changed()
 	get():
 		return act_atk_uph if !act_atk_upl else act_atk_upl
-@export_file("*.tres") var act_atk_uph: String
+@export_file("*.tres") var act_atk_uph: String:
+	set(value):
+		act_atk_uph = value
+		notify_property_list_changed()
 @export_subgroup("Attacks/Ground/Dash", "act_atk_dsh")
-@export_file("*.tres") var act_atk_dsh: String
+@export_file("*.tres") var act_atk_dsh: String:
+	set(value):
+		act_atk_dsh = value
+		notify_property_list_changed()
 #endregion
 #region AIR ATTACKS
 @export_subgroup("Attacks/Air", "act_atk_ar")
-@export_file("*.tres") var act_atk_arn: String
+@export_file("*.tres") var act_atk_arn: String:
+	set(value):
+		act_atk_arn = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_atk_arf: String:
+	set(value):
+		act_atk_arf = value
+		notify_property_list_changed()
 	get():
 		return act_atk_arn if !act_atk_arf else act_atk_arf
 @export_file("*.tres") var act_atk_aru: String:
+	set(value):
+		act_atk_aru = value
+		notify_property_list_changed()
 	get():
 		return act_atk_arn if !act_atk_aru else act_atk_aru
 @export_file("*.tres") var act_atk_ard: String:
+	set(value):
+		act_atk_ard = value
+		notify_property_list_changed()
 	get():
 		return act_atk_arn if !act_atk_ard else act_atk_ard
 @export_subgroup("Attacks/Dunk", "act_atk_dnk")
-@export_file("*.tres") var act_atk_dnk: String
+@export_file("*.tres") var act_atk_dnk: String:
+	set(value):
+		act_atk_dnk = value
+		notify_property_list_changed()
 #endregion
 #region GROUND SPECIALS
 @export_subgroup("Specials")
 @export_subgroup("Specials/Ground")
 @export_subgroup("Specials/Ground/Shot", "act_sht_gn")
-@export_file("*.tres") var act_sht_gnn: String
+@export_file("*.tres") var act_sht_gnn: String:
+	set(value):
+		act_sht_gnn = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_sht_gnf: String:
+	set(value):
+		act_sht_gnf = value
+		notify_property_list_changed()
 	get():
 		return act_sht_gnn if !act_sht_gnf else act_sht_gnf
 @export_file("*.tres") var act_sht_gnu: String:
+	set(value):
+		act_sht_gnu = value
+		notify_property_list_changed()
 	get():
 		return act_sht_gnn if !act_sht_gnu else act_sht_gnu
 @export_subgroup("Specials/Ground/Power", "act_pwr_gn")
-@export_file("*.tres") var act_pwr_gnn: String
+@export_file("*.tres") var act_pwr_gnn: String:
+	set(value):
+		act_pwr_gnn = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_pwr_gnf: String:
+	set(value):
+		act_pwr_gnf = value
+		notify_property_list_changed()
 	get():
 		return act_pwr_gnn if !act_pwr_gnf else act_pwr_gnf
 @export_file("*.tres") var act_pwr_gnu: String:
+	set(value):
+		act_pwr_gnu = value
+		notify_property_list_changed()
 	get():
 		return act_pwr_gnn if !act_pwr_gnu else act_pwr_gnu
 @export_subgroup("Specials/Ground/Trap", "act_trp_gn")
-@export_file("*.tres") var act_trp_gnn: String
+@export_file("*.tres") var act_trp_gnn: String:
+	set(value):
+		act_trp_gnn = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_trp_gnf: String:
+	set(value):
+		act_trp_gnf = value
+		notify_property_list_changed()
 	get():
 		return act_trp_gnn if !act_trp_gnf else act_trp_gnf
 @export_file("*.tres") var act_trp_gnu: String:
+	set(value):
+		act_trp_gnu = value
+		notify_property_list_changed()
 	get():
 		return act_trp_gnn if !act_trp_gnu else act_trp_gnu
 #endregion
 #region AIR SPECIALS
 @export_subgroup("Specials/Air")
 @export_subgroup("Specials/Air/Shot", "act_sht_ar")
-@export_file("*.tres") var act_sht_arn: String
+@export_file("*.tres") var act_sht_arn: String:
+	set(value):
+		act_sht_arn = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_sht_arf: String:
+	set(value):
+		act_sht_arf = value
+		notify_property_list_changed()
 	get():
 		return act_sht_arn if !act_sht_arf else act_sht_arf
 @export_file("*.tres") var act_sht_aru: String:
+	set(value):
+		act_sht_aru = value
+		notify_property_list_changed()
 	get():
 		return act_sht_arn if !act_sht_aru else act_sht_aru
 @export_subgroup("Specials/Air/Power", "act_pwr_ar")
-@export_file("*.tres") var act_pwr_arn: String
+@export_file("*.tres") var act_pwr_arn: String:
+	set(value):
+		act_pwr_arn = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_pwr_arf: String:
+	set(value):
+		act_pwr_arf = value
+		notify_property_list_changed()
 	get():
 		return act_pwr_arn if !act_pwr_arf else act_pwr_arf
 @export_file("*.tres") var act_pwr_aru: String:
+	set(value):
+		act_pwr_aru = value
+		notify_property_list_changed()
 	get():
 		return act_pwr_arn if !act_pwr_aru else act_pwr_aru
 @export_subgroup("Specials/Air/Trap", "act_trp_ar")
-@export_file("*.tres") var act_trp_arn: String
+@export_file("*.tres") var act_trp_arn: String:
+	set(value):
+		act_trp_arn = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_trp_arf: String:
+	set(value):
+		act_trp_arf = value
+		notify_property_list_changed()
 	get():
 		return act_trp_arn if !act_trp_arf else act_trp_arf
 @export_file("*.tres") var act_trp_aru: String:
+	set(value):
+		act_trp_aru = value
+		notify_property_list_changed()
 	get():
 		return act_trp_arn if !act_trp_aru else act_trp_aru
 #endregion
 #region DEFENSE SPECIALS
 @export_subgroup("Specials/Defense", "act_")
 @export_file("*.tres") var act_sht_def: String:
+	set(value):
+		act_sht_def = value
+		notify_property_list_changed()
 	get():
 		return act_sht_gnn if !act_sht_def else act_sht_def
 @export_file("*.tres") var act_pwr_def: String:
+	set(value):
+		act_pwr_def = value
+		notify_property_list_changed()
 	get():
 		return act_pwr_gnn if !act_pwr_def else act_pwr_def
 @export_file("*.tres") var act_trp_def: String:
+	set(value):
+		act_trp_def = value
+		notify_property_list_changed()
 	get():
 		return act_trp_gnn if !act_trp_def else act_trp_def
 #endregion
 #region GRABS
 @export_subgroup("Grabs", "act_grb")
-@export_file("*.tres") var act_grb_idl: String
+@export_file("*.tres") var act_grb_idl: String:
+	set(value):
+		act_grb_idl = value
+		notify_property_list_changed()
 @export_file("*.tres") var act_grb_dsh: String:
+	set(value):
+		act_grb_dsh = value
+		notify_property_list_changed()
 	get():
 		return act_grb_idl if !act_grb_dsh else act_grb_dsh
 @export_file("*.tres") var act_grb_pvt: String:
+	set(value):
+		act_grb_pvt = value
+		notify_property_list_changed()
 	get():
 		return act_grb_idl if !act_grb_pvt else act_grb_pvt
 #endregion
 #region THROWS
 @export_subgroup("Throws", "act_thw")
-@export_file("*.tres") var act_thw_fwd: String
-@export_file("*.tres") var act_thw_bak: String
-@export_file("*.tres") var act_thw_upr: String
-@export_file("*.tres") var act_thw_dwn: String
+@export_file("*.tres") var act_thw_fwd: String:
+	set(value):
+		act_thw_fwd = value
+		notify_property_list_changed()
+@export_file("*.tres") var act_thw_bak: String:
+	set(value):
+		act_thw_bak = value
+		notify_property_list_changed()
+@export_file("*.tres") var act_thw_upr: String:
+	set(value):
+		act_thw_upr = value
+		notify_property_list_changed()
+@export_file("*.tres") var act_thw_dwn: String:
+	set(value):
+		act_thw_dwn = value
+		notify_property_list_changed()
 #endregion
 
 

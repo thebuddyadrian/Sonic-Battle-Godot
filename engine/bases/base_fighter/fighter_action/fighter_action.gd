@@ -26,6 +26,9 @@ var guardboxes: Dictionary[StringName, GuardboxArea]
 
 
 func wake() -> void:
+	if anim_lib != null:
+		if !brain.anim_player.has_animation_library(resource_path.get_file().get_basename()):
+			brain.anim_player.add_animation_library(resource_path.get_file().get_basename(), anim_lib)
 	for hitbox_group in hitbox_groups:
 		for hitbox_data in hitbox_groups[hitbox_group].hitboxes:
 			var hitbox: HitboxArea = HitboxArea.new(hitbox_data, brain, hitbox_groups[hitbox_group])

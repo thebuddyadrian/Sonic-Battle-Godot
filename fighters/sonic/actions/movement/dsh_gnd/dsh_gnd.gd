@@ -3,15 +3,16 @@ extends FighterAction
 
 func wake() -> void:
 	super()
+	brain.anim_player.animation_set_next(&"dsh_gnd/start", &"dsh_gnd/loop")
 
 func start(old_state: int) -> void:
 	super(old_state)
 	brain.snap_to_floor = false
-	brain.play_section(&"Dsh", &"", &"Loop", true, Animation.LOOP_NONE)
 	if brain.move_input_raw.length() > PlayerInput.DEADZONE:
 		brain.update_facing_dir(brain.move_input)
 	brain.velocity = brain.input_raw_to_world(brain.last_move_input_raw)*20.0
 	brain.velocity.y = 10.0
+	brain.play_anim(&"dsh_gnd/start", true)
 
 func update(delta: float) -> void:
 	if brain.fast_falling:
@@ -21,7 +22,7 @@ func update(delta: float) -> void:
 	brain.walk(Vector3.ZERO, 20.0, 0.0, data.get_air_decel_amount(), delta)
 	
 	if brain.frame == 10:
-		brain.play_section(&"Dsh", &"Loop", &"", true, Animation.LOOP_LINEAR)
+		pass
 		
 	if brain.frame >= 5:
 		if sm.input_attack(

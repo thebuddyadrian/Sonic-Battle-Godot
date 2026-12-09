@@ -1,3 +1,4 @@
+@tool
 extends FighterBrain
 
 #var hb_group_atk_dnk: Hitbox.HitboxGroup
