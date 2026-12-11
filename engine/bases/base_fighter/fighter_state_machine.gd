@@ -316,7 +316,7 @@ func state_update(delta: float) -> void:
 				delta
 				)
 			if brain.frame >= 3:
-				if brain.dash_buffer > 0:
+				if brain.dash_buffer > 0 && actions.dsh_air.can_enter():
 					brain.dash_buffer = 0
 					brain.jump(data.get_short_jump_force())
 					change_state(states.DSH_AIR)
@@ -354,7 +354,7 @@ func state_update(delta: float) -> void:
 				)
 			var substates: Dictionary[String, int] = get_substates()
 			if substate != substates.FAL_FRE:
-				if (brain.jump_buffer > 0 || brain.dash_buffer > 0):
+				if (brain.jump_buffer > 0 || brain.dash_buffer > 0) && actions.dsh_air.can_enter():
 					brain.jump_buffer = 0
 					brain.dash_buffer = 0
 					change_state(states.DSH_AIR)
@@ -425,10 +425,7 @@ func state_update(delta: float) -> void:
 						brain.land(data.land_hard_lag)
 						return
 		states.DSH_AIR:
-			if actions.has('dsh_air'):
-				actions.dsh_air.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.dsh_air.update(delta)
 		states.LND:
 			brain.walk(Vector3.ZERO, data.walk_speed, 0.0, brain.land_decel, delta)
 			if brain.frame >= brain.land_lag:
@@ -462,19 +459,12 @@ func state_update(delta: float) -> void:
 					change_state(states.IDL, "IDL")
 					return
 		states.DSH_GND:
-			if actions.has('dsh_gnd'):
-				actions.dsh_gnd.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.dsh_gnd.update(delta)
 		states.GRD:
 			if brain.frame <= 2:
 				if brain.dodge_dir_buffer > 0 && brain.move_input_raw.length() > PlayerInput.DEADZONE:
 					change_state(states.DGE_FWD)
 					return
-			if actions.has('def_grd'):
-				actions.def_grd.update(delta)
-			else:
-				change_state(states.IDL)
 		states.HEL:
 			var substates: Dictionary[String, int] = get_substates()
 			match substate:
@@ -509,10 +499,7 @@ func state_update(delta: float) -> void:
 				if input_dash():
 					brain.on_attack_press(FighterBrain.AttackType.NML, FighterBrain.AttackInput.NTL)
 					return
-			if actions.has('atk_nt1'):
-				actions.atk_nt1.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_nt1.update(delta)
 		states.ATK_NT2:
 			if brain.frame <= 2:
 				if input_jump():
@@ -521,10 +508,7 @@ func state_update(delta: float) -> void:
 				if input_dash():
 					brain.on_attack_press(FighterBrain.AttackType.NML, FighterBrain.AttackInput.NTL)
 					return
-			if actions.has('atk_nt2'):
-				actions.atk_nt2.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_nt2.update(delta)
 		states.ATK_NT3:
 			if brain.frame <= 2:
 				if input_jump():
@@ -533,10 +517,7 @@ func state_update(delta: float) -> void:
 				if input_dash():
 					brain.on_attack_press(FighterBrain.AttackType.NML, FighterBrain.AttackInput.NTL)
 					return
-			if actions.has('atk_nt3'):
-				actions.atk_nt3.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_nt3.update(delta)
 		states.ATK_FWC:
 			brain.apply_gravity(delta, data.get_fall_gravity())
 			brain.walk(Vector3.ZERO, data.walk_speed, 0.0, 80.0, delta)
@@ -563,15 +544,9 @@ func state_update(delta: float) -> void:
 				change_state(states.ATK_FWH, "BASE", {aim = state_data.dir, charge = 1.0})
 				return
 		states.ATK_FWL:
-			if actions.has('atk_fwl'):
-				actions.atk_fwl.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_fwl.update(delta)
 		states.ATK_FWH:
-			if actions.has('atk_fwh'):
-				actions.atk_fwh.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_fwh.update(delta)
 		states.ATK_UPC:
 			brain.apply_gravity(delta, data.get_fall_gravity())
 			brain.walk(Vector3.ZERO, data.walk_speed, 0.0, 80.0, delta)
@@ -598,60 +573,27 @@ func state_update(delta: float) -> void:
 				change_state(states.ATK_UPH, "BASE", {charge = 1.0})
 				return
 		states.ATK_UPL:
-			if actions.has('atk_upl'):
-				actions.atk_upl.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_upl.update(delta)
 		states.ATK_UPH:
-			if actions.has('atk_uph'):
-				actions.atk_uph.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_uph.update(delta)
 		states.ATK_DSH:
-			if actions.has('atk_dsh'):
-				actions.atk_dsh.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_dsh.update(delta)
 		states.ATK_ARN:
-			if actions.has('atk_arn'):
-				actions.atk_arn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_arn.update(delta)
 		states.ATK_ARF:
-			if actions.has('atk_arf'):
-				actions.atk_arf.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_arf.update(delta)
 		states.ATK_ARU:
-			if actions.has('atk_aru'):
-				actions.atk_aru.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_aru.update(delta)
 		states.ATK_ARD:
-			if actions.has('atk_ard'):
-				actions.atk_ard.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_ard.update(delta)
 		states.ATK_DNK:
-			if actions.has('atk_dnk'):
-				actions.atk_dnk.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.atk_dnk.update(delta)
 		states.GRB_IDL:
-			if actions.has('grb_idl'):
-				actions.grb_idl.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.grb_idl.update(delta)
 		states.GRB_DSH:
-			if actions.has('grb_dsh'):
-				actions.grb_dsh.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.grb_dsh.update(delta)
 		states.GRB_PVT:
-			if actions.has('grb_pvt'):
-				actions.grb_pvt.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.grb_pvt.update(delta)
 		states.GRB_HLD:
 			if brain.grab_target == null:
 				change_state(states.IDL)
@@ -678,115 +620,49 @@ func state_update(delta: float) -> void:
 				substates.RLS:
 					change_state(states.IDL)
 		states.THW_FWD:
-			if actions.has('thw_fwd'):
-				actions.thw_fwd.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.thw_fwd.update(delta)
 		states.THW_BAK:
-			if actions.has('thw_bak'):
-				actions.thw_bak.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.thw_bak.update(delta)
 		states.THW_UPR:
-			if actions.has('thw_upr'):
-				actions.thw_upr.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.thw_upr.update(delta)
 		states.THW_DWN:
-			if actions.has('thw_dwn'):
-				actions.thw_dwn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.thw_dwn.update(delta)
 		states.SHT_NTL:
-			if actions.has('sht_gnn'):
-				actions.sht_gnn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.sht_gnn.update(delta)
 		states.SHT_FWD:
-			if actions.has('sht_gnf'):
-				actions.sht_gnf.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.sht_gnf.update(delta)
 		states.SHT_UPR:
-			if actions.has('sht_gnu'):
-				actions.sht_gnu.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.sht_gnu.update(delta)
 		states.SHT_ARN:
-			if actions.has('sht_arn'):
-				actions.sht_arn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.sht_arn.update(delta)
 		states.SHT_ARF:
-			if actions.has('sht_arf'):
-				actions.sht_arf.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.sht_arf.update(delta)
 		states.SHT_ARU:
-			if actions.has('sht_aru'):
-				actions.sht_aru.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.sht_aru.update(delta)
 		states.PWR_NTL:
-			if actions.has('pwr_gnn'):
-				actions.pwr_gnn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.pwr_gnn.update(delta)
 		states.PWR_FWD:
-			if actions.has('pwr_gnf'):
-				actions.pwr_gnf.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.pwr_gnf.update(delta)
 		states.PWR_UPR:
-			if actions.has('pwr_gnu'):
-				actions.pwr_gnu.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.pwr_gnu.update(delta)
 		states.PWR_ARN:
-			if actions.has('pwr_arn'):
-				actions.pwr_arn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.pwr_arn.update(delta)
 		states.PWR_ARF:
-			if actions.has('pwr_arf'):
-				actions.pwr_arf.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.pwr_arf.update(delta)
 		states.PWR_ARU:
-			if actions.has('pwr_aru'):
-				actions.pwr_aru.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.pwr_aru.update(delta)
 		states.TRP_NTL:
-			if actions.has('trp_gnn'):
-				actions.trp_gnn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.trp_gnn.update(delta)
 		states.TRP_FWD:
-			if actions.has('trp_gnf'):
-				actions.trp_gnf.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.trp_gnf.update(delta)
 		states.TRP_UPR:
-			if actions.has('trp_gnu'):
-				actions.trp_gnu.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.trp_gnu.update(delta)
 		states.TRP_ARN:
-			if actions.has('trp_arn'):
-				actions.trp_arn.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.trp_arn.update(delta)
 		states.TRP_ARF:
-			if actions.has('trp_arf'):
-				actions.trp_arf.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.trp_arf.update(delta)
 		states.TRP_ARU:
-			if actions.has('trp_aru'):
-				actions.trp_aru.update(delta)
-			else:
-				change_state(states.IDL)
+			actions.trp_aru.update(delta)
 		states.CHS:
 			chase_pos.x = brain.chase_target.get_center().x
 			chase_pos.z = brain.chase_target.get_center().z
@@ -1035,10 +911,7 @@ func enter_state(new_state: int, old_state: int) -> void:
 		states.WLK:
 			brain.snap_to_floor = true
 		states.DSH_GND:
-			if actions.has('dsh_gnd'):
-				actions.dsh_gnd.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.dsh_gnd.start(old_state)
 		states.JMP_SQT:
 			brain.snap_to_floor = true
 			brain.play_anim(&"jump/squat", true)
@@ -1046,12 +919,7 @@ func enter_state(new_state: int, old_state: int) -> void:
 			brain.snap_to_floor = false
 		states.DSH_AIR:
 			brain.snap_to_floor = false
-			if actions.has('dsh_air'):
-				if actions.dsh_air.get("uses") != null:
-					actions.dsh_air.uses += 1
-				actions.dsh_air.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.dsh_air.start(old_state)
 		states.LND:
 			brain.snap_to_floor = true
 			brain.play_anim(&"land/start")
@@ -1059,17 +927,10 @@ func enter_state(new_state: int, old_state: int) -> void:
 				action.call("on_land")
 		states.GRD:
 			brain.snap_to_floor = true
-			if actions.has('def_grd'):
-				actions.def_grd.start(old_state)
-			else:
-				change_state(states.IDL)
+			brain.play_anim(&"guard/start")
 		states.HEL:
 			brain.snap_to_floor = true
 			brain.play_anim(&"heal/start")
-			if actions.has('def_hel'):
-				actions.def_hel.start(old_state)
-			else:
-				change_state(states.IDL)
 		states.DGE_SPT:
 			brain.snap_to_floor = true
 		states.DGE_FWD:
@@ -1082,117 +943,64 @@ func enter_state(new_state: int, old_state: int) -> void:
 			brain.snap_to_floor = false
 		states.ATK_NT1:
 			brain.snap_to_floor = true
-			if actions.has('atk_nt1'):
-				actions.atk_nt1.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_nt1.start(old_state)
 		states.ATK_NT2:
 			brain.snap_to_floor = true
-			if actions.has('atk_nt2'):
-				actions.atk_nt2.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_nt2.start(old_state)
 		states.ATK_NT3:
 			brain.snap_to_floor = true
-			if actions.has('atk_nt3'):
-				actions.atk_nt3.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_nt3.start(old_state)
 		states.ATK_FWC:
 			brain.snap_to_floor = true
 			brain.play_anim(&"atk_fwh/charge")
 		states.ATK_FWL:
 			brain.snap_to_floor = true
-			if actions.has('atk_fwl'):
-				actions.atk_fwl.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_fwl.start(old_state)
 		states.ATK_FWH:
 			brain.snap_to_floor = true
-			if actions.has('atk_fwh'):
-				actions.atk_fwh.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_fwh.start(old_state)
 		states.ATK_UPC:
 			brain.snap_to_floor = true
 			brain.play_anim(&"atk_uph/charge")
 		states.ATK_UPL:
 			brain.snap_to_floor = true
-			if actions.has('atk_upl'):
-				actions.atk_upl.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_upl.start(old_state)
 		states.ATK_UPH:
 			brain.snap_to_floor = true
-			if actions.has('atk_uph'):
-				actions.atk_uph.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_uph.start(old_state)
 		states.ATK_ARN:
 			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
-			if actions.atk_arn.get("uses") != null:
-				actions.atk_arn.uses += 1
-			if actions.has('atk_arn'):
-				actions.atk_arn.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_arn.start(old_state)
 		states.ATK_ARF:
 			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
-			if actions.atk_arf.get("uses") != null:
-				actions.atk_arf.uses += 1
-			if actions.has('atk_arf'):
-				actions.atk_arf.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_arf.start(old_state)
 		states.ATK_ARU:
 			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
-			if actions.atk_aru.get("uses") != null:
-				actions.atk_aru.uses += 1
-			if actions.has('atk_aru'):
-				actions.atk_aru.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_aru.start(old_state)
 		states.ATK_ARD:
 			brain.snap_to_floor = false
 			if old_state == states.JMP_SQT:
 				brain.jump(data.get_short_jump_force())
-			if actions.atk_ard.get("uses") != null:
-				actions.atk_ard.uses += 1
-			if actions.has('atk_ard'):
-				actions.atk_ard.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_ard.start(old_state)
 		states.ATK_DSH:
-			if actions.has('atk_dsh'):
-				actions.atk_dsh.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_dsh.start(old_state)
 		states.ATK_DNK:
 			brain.snap_to_floor = false
 			brain.chase_target = null
 			brain.chase_window = 0
-			if actions.has('atk_dnk'):
-				actions.atk_dnk.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.atk_dnk.start(old_state)
 		states.GRB_IDL:
 			brain.snap_to_floor = true
-			if actions.has('grb_idl'):
-				actions.grb_idl.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.grb_idl.start(old_state)
 		states.GRB_DSH:
 			brain.snap_to_floor = true
-			if actions.has('grb_dsh'):
-				actions.grb_dsh.start(old_state)
-			else:
-				change_state(states.IDL)
+			actions.grb_dsh.start(old_state)
 		states.GRB_HLD:
 			brain.snap_to_floor = true
 			brain.play_anim(&"grab_hold/grab_hold")

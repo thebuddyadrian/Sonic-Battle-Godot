@@ -1,18 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://dsud2u0uhwn4m"]
+[gd_scene format=3 uid="uid://dsud2u0uhwn4m"]
 
 [ext_resource type="PackedScene" uid="uid://teh77pd0ah27" path="res://addons/delta_rollback/log_inspector/ProgressDialog.tscn" id="1"]
 [ext_resource type="Script" uid="uid://be1j634v4plaj" path="res://addons/delta_rollback/log_inspector/LogInspector.gd" id="2"]
-[ext_resource type="PackedScene" path="res://addons/delta_rollback/log_inspector/StateInputViewer.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://fudyysmir8u" path="res://addons/delta_rollback/log_inspector/StateInputViewer.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://58hro2kq3tlw" path="res://addons/delta_rollback/log_inspector/FrameViewer.tscn" id="4"]
 [ext_resource type="Script" uid="uid://cd1ndqx47x4uo" path="res://addons/delta_rollback/log_inspector/ReplayServer.gd" id="5"]
 
-[node name="LogInspector" type="AcceptDialog"]
+[node name="LogInspector" type="AcceptDialog" unique_id=443686714]
 title = "Log Inspector"
 size = Vector2i(1024, 600)
 ok_button_text = "Close"
 script = ExtResource("2")
 
-[node name="FileDialog" type="FileDialog" parent="."]
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1198088328]
 mode = 1
 title = "Open File(s)"
 position = Vector2i(0, 36)
@@ -22,10 +22,11 @@ file_mode = 1
 access = 2
 filters = PackedStringArray("*.log ; Log files")
 
-[node name="ProgressDialog" parent="." instance=ExtResource("1")]
+[node name="ProgressDialog" parent="." unique_id=1452798609 instance=ExtResource("1")]
+oversampling_override = 1.0
 size = Vector2i(400, 100)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=474942904]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -38,121 +39,121 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1045735821]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="LoadToolbar" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="LoadToolbar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1849412946]
 layout_mode = 2
 
-[node name="ClearButton" type="Button" parent="MarginContainer/VBoxContainer/LoadToolbar"]
+[node name="ClearButton" type="Button" parent="MarginContainer/VBoxContainer/LoadToolbar" unique_id=1057997675]
 layout_mode = 2
 text = "Clear"
 
-[node name="AddLogButton" type="Button" parent="MarginContainer/VBoxContainer/LoadToolbar"]
+[node name="AddLogButton" type="Button" parent="MarginContainer/VBoxContainer/LoadToolbar" unique_id=1533727621]
 layout_mode = 2
 text = "Add Log"
 
-[node name="Separator1" type="Control" parent="MarginContainer/VBoxContainer/LoadToolbar"]
+[node name="Separator1" type="Control" parent="MarginContainer/VBoxContainer/LoadToolbar" unique_id=1386699368]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ModeButton" type="OptionButton" parent="MarginContainer/VBoxContainer/LoadToolbar"]
+[node name="ModeButton" type="OptionButton" parent="MarginContainer/VBoxContainer/LoadToolbar" unique_id=1953649268]
 layout_mode = 2
 size_flags_horizontal = 3
-item_count = 2
 selected = 1
+item_count = 2
 popup/item_0/text = "State/Input Viewer"
 popup/item_0/id = 0
 popup/item_1/text = "Frame Viewer"
 popup/item_1/id = 1
 
-[node name="Separator2" type="Control" parent="MarginContainer/VBoxContainer/LoadToolbar"]
+[node name="Separator2" type="Control" parent="MarginContainer/VBoxContainer/LoadToolbar" unique_id=1372959809]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DataDescriptionLabel" type="Label" parent="MarginContainer/VBoxContainer/LoadToolbar"]
+[node name="DataDescriptionLabel" type="Label" parent="MarginContainer/VBoxContainer/LoadToolbar" unique_id=758878274]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "0 logs loaded"
 
-[node name="ReplayToolbar" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="ReplayToolbar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1073468868]
 layout_mode = 2
 
-[node name="ReplayLabel" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar"]
+[node name="ReplayLabel" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar" unique_id=1416048973]
 layout_mode = 2
 text = "REPLAY:"
 
-[node name="Seperator1" type="Control" parent="MarginContainer/VBoxContainer/ReplayToolbar"]
+[node name="Seperator1" type="Control" parent="MarginContainer/VBoxContainer/ReplayToolbar" unique_id=2026954660]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 
-[node name="ServerContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar"]
+[node name="ServerContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar" unique_id=742498887]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer" unique_id=913762184]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer" unique_id=171124501]
 layout_mode = 2
 text = "Server:"
 
-[node name="ReplayStatusLabel" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer"]
+[node name="ReplayStatusLabel" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer" unique_id=332439571]
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
 text = "Listening..."
 clip_text = true
 
-[node name="StartServerButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer"]
+[node name="StartServerButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer" unique_id=52294033]
 layout_mode = 2
 text = "Start"
 
-[node name="StopServerButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer"]
+[node name="StopServerButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer" unique_id=1530782974]
 layout_mode = 2
 text = "Stop"
 
-[node name="DisconnectButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer"]
+[node name="DisconnectButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ServerContainer/HBoxContainer" unique_id=1942992059]
 layout_mode = 2
 text = "Disconnect"
 
-[node name="Seperator2" type="Control" parent="MarginContainer/VBoxContainer/ReplayToolbar"]
+[node name="Seperator2" type="Control" parent="MarginContainer/VBoxContainer/ReplayToolbar" unique_id=869458112]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 
-[node name="ClientContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar"]
+[node name="ClientContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar" unique_id=82062116]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer" unique_id=1942406578]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer" unique_id=1524570206]
 layout_mode = 2
 text = "Client:"
 
-[node name="LaunchGameButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer"]
+[node name="LaunchGameButton" type="Button" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer" unique_id=1085997943]
 layout_mode = 2
 text = "Launch"
 
-[node name="Seperator1" type="Control" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer"]
+[node name="Seperator1" type="Control" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer" unique_id=1699899520]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 
-[node name="ShowPeerLabel" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer"]
+[node name="ShowPeerLabel" type="Label" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer" unique_id=1366599406]
 layout_mode = 2
 text = "Show:"
 
-[node name="ShowPeerField" type="OptionButton" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer"]
+[node name="ShowPeerField" type="OptionButton" parent="MarginContainer/VBoxContainer/ReplayToolbar/ClientContainer/HBoxContainer" unique_id=282715558]
 layout_mode = 2
 
-[node name="FrameViewer" parent="MarginContainer/VBoxContainer" instance=ExtResource("4")]
+[node name="FrameViewer" parent="MarginContainer/VBoxContainer" unique_id=262744582 instance=ExtResource("4")]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="StateInputViewer" parent="MarginContainer/VBoxContainer" instance=ExtResource("3")]
+[node name="StateInputViewer" parent="MarginContainer/VBoxContainer" unique_id=736452290 instance=ExtResource("3")]
 visible = false
 layout_mode = 2
 
-[node name="ReplayServer" type="Node" parent="."]
+[node name="ReplayServer" type="Node" parent="." unique_id=1557393585]
 script = ExtResource("5")
 
 [connection signal="about_to_popup" from="." to="." method="_on_LogInspector_about_to_show"]

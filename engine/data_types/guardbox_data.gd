@@ -2,8 +2,8 @@
 class_name GuardboxData extends TriggerData
 
 
-var parry_frames: float = 7.0
-var health: float = 100.0
+var parry_frames: int = 7
+var health: int = 100
 var defense: float = 100.0
 var sturdiness: float = 100.0
 
@@ -22,13 +22,13 @@ func _get_property_list() -> Array[Dictionary]:
 	
 	properties.append({
 		"name": "parry_frames",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	
 	properties.append({
 		"name": "health",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	

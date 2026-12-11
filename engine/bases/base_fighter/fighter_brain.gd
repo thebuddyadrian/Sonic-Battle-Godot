@@ -80,9 +80,6 @@ enum SpriteModes{
 @export var defense_special: SpecialType
 
 @onready var sm: FighterStateMachine = $FighterStateMachine
-#@onready var grabbox: Area3D = $GrabBox
-#@onready var grabbox_shape: CollisionShape3D = $GrabBox/GrabBoxShape
-#@onready var grab_point: Marker3D = $GrabBox/GrabPoint
 
 var is_turning: bool = false
 var can_guard_cancel: bool = false
@@ -148,15 +145,14 @@ var chase_target: FighterBrain
 var grab_target: FighterBrain
 var grab_holder: FighterBrain
 
-var hurtbox: HurtboxArea
-
+var spawn_parent: Node3D
 
 signal kod
 
 
 func _ready() -> void:
 	if !Engine.is_editor_hint():
-		data = ResourceLoader.load(fighter_data_path)
+		data = ResourceLoader.load(fighter_data_path).duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 		sm.data = data
 		for property in data.get_property_list():
 			if data.get(property.name):
@@ -165,15 +161,10 @@ func _ready() -> void:
 					if !anim_player.has_animation_library(anim_name):
 						anim_player.add_animation_library(anim_name, data.get(property.name))
 				elif property.name.begins_with("act_"):
-					var action: FighterAction = ResourceLoader.load(data.get(property.name))
+					var action: FighterAction = ResourceLoader.load(data.get(property.name)).duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
 					sm.actions[property.name.trim_prefix("act_")] = action
-		data.combat_base_hurtbox.weight = data.combat_weight
-		data.combat_base_hurtbox.defense = data.combat_def
-		health = data.combat_max_hp
-		hurtbox = HurtboxArea.new(data.combat_base_hurtbox, self)
 		sm.wake()
 		setup_animations()
-	#hurtbox.reflector_entered.connect(_on_reflect)
 
 func setup_animations() -> void:
 	anim_player.animation_set_next(&"fal_nrm/start", &"fal_nrm/loop")
@@ -284,54 +275,66 @@ func _network_process(input: Dictionary) -> void:
 		sm.state_update(SyncManager.tick_time)
 
 func _save_state() -> Dictionary:
-	return {
-		global_position_x = global_position.x,
-		global_position_y = global_position.y,
-		global_position_z = global_position.z,
-		velocity_x = velocity.x,
-		velocity_y = velocity.y,
-		velocity_z = velocity.z,
-		floor_collider = floor_collider.get_path() if floor_collider != null else NodePath(""),
-		last_platform_transform = last_platform_transform,
-		platform_velocity_x = platform_velocity.x,
-		platform_velocity_y = platform_velocity.y,
-		platform_velocity_z = platform_velocity.z,
-		frame = frame,
-		sub_frame = sub_frame,
-		global_facing_dir = global_facing_dir,
-		global_facing_dir_h = global_facing_dir_h,
-		on_floor = on_floor,
-		floor_normal = floor_normal,
-		on_wall = on_wall,
-		wall_normal = wall_normal,
-		on_ceil = on_ceil,
-		ceil_normal = ceil_normal,
-		snap_to_floor = snap_to_floor,
-		is_turning = is_turning,
-		fast_falling = fast_falling,
-		local_flip_h = local_flip_h,
-		jump_buffer = jump_buffer,
-		attack_dir_buffer = attack_dir_buffer,
-		attack_buffer = attack_buffer,
-		grab_buffer = grab_buffer,
-		dash_input_buffer = dash_input_buffer,
-		dash_buffer = dash_buffer,
-		dodge_dir_buffer = dodge_dir_buffer,
-		dodge_buffer = dodge_buffer,
-		guard_buffer = guard_buffer,
-		land_lag = land_lag,
-		land_decel = land_decel,
-		move_input_raw = move_input_raw,
-		last_move_input_raw = last_move_input_raw,
-		atk_stk_input_raw = atk_stk_input_raw,
-		last_atk_stk_input_raw = last_atk_stk_input_raw,
-		move_input = move_input,
-		dodge_input = dodge_input,
-		state = sm.state,
-		substate = sm.substate,
-		prev_state = sm.prev_state,
-		state_data = sm.state_data.duplicate(true),
+	var save_data: Dictionary =  {
+		'global_position_x' = global_position.x,
+		'global_position_y' = global_position.y,
+		'global_position_z' = global_position.z,
+		'velocity_x' = velocity.x,
+		'velocity_y' = velocity.y,
+		'velocity_z' = velocity.z,
+		'floor_collider' = floor_collider.get_path() if floor_collider != null else NodePath(""),
+		'last_platform_transform' = last_platform_transform,
+		'platform_velocity_x' = platform_velocity.x,
+		'platform_velocity_y' = platform_velocity.y,
+		'platform_velocity_z' = platform_velocity.z,
+		'frame' = frame,
+		'sub_frame' = sub_frame,
+		'global_facing_dir' = global_facing_dir,
+		'global_facing_dir_h' = global_facing_dir_h,
+		'on_floor' = on_floor,
+		'floor_normal' = floor_normal,
+		'on_wall' = on_wall,
+		'wall_normal' = wall_normal,
+		'on_ceil' = on_ceil,
+		'ceil_normal' = ceil_normal,
+		'snap_to_floor' = snap_to_floor,
+		'is_turning' = is_turning,
+		'fast_falling' = fast_falling,
+		'local_flip_h' = local_flip_h,
+		'jump_buffer' = jump_buffer,
+		'attack_dir_buffer' = attack_dir_buffer,
+		'attack_buffer' = attack_buffer,
+		'grab_buffer' = grab_buffer,
+		'dash_input_buffer' = dash_input_buffer,
+		'dash_buffer' = dash_buffer,
+		'dodge_dir_buffer' = dodge_dir_buffer,
+		'dodge_buffer' = dodge_buffer,
+		'guard_buffer' = guard_buffer,
+		'land_lag' = land_lag,
+		'land_decel' = land_decel,
+		'move_input_raw' = move_input_raw,
+		'last_move_input_raw' = last_move_input_raw,
+		'atk_stk_input_raw' = atk_stk_input_raw,
+		'last_atk_stk_input_raw' = last_atk_stk_input_raw,
+		'move_input' = move_input,
+		'dodge_input' = dodge_input,
+		'state' = sm.state,
+		'substate' = sm.substate,
+		'prev_state' = sm.prev_state,
+		'state_data' = sm.state_data.duplicate(true),
 	}
+	for action_name in sm.actions:
+		var action: FighterAction = sm.actions[action_name]
+		for prop_name in action.get_synced_properties():
+			var prop = action.get(prop_name)
+			if prop != null:
+				var value
+				if prop is Dictionary || prop is Array:
+					value = prop.duplicate(true)
+				else:
+					value = prop
+				save_data[action_name.path_join(prop_name)] = value
+	return save_data
 
 func _load_state(state: Dictionary) -> void:
 	global_position.x = state['global_position_x']
@@ -381,22 +384,22 @@ func _load_state(state: Dictionary) -> void:
 	sm.prev_state = state['prev_state']
 	sm.state_data = state['state_data'].duplicate(true)
 	global_position = global_position.snappedf(0.001)
+	for action_name in sm.actions:
+		var action: FighterAction = sm.actions[action_name]
+		for prop_name in action.get_synced_properties():
+			var prop = action.get(prop_name)
+			if prop != null:
+				if prop is Dictionary || prop is Array:
+					action.set(prop_name, state[action_name.path_join(prop_name)].duplicate(true))
+				else:
+					action.set(prop_name, state[action_name.path_join(prop_name)])
 	force_update_transform()
 
 func wake() -> void:
-	#super()
-	#scale modifier fomula
-	#var cos_angle: float = maxf(absf(cos(cam.global_rotation.x)), 0.01)
-	#scale.y = base_scale/cos_angle
-	#hurtbox.scale /= Hitbox.SCALE_MODIFIER
-	#grabbox.scale /= Hitbox.SCALE_MODIFIER
-	health = data.combat_max_hp
-	#update_facing_dir(global_position.direction_to(Vector3.ZERO))
 	start()
 
 func start() -> void:
 	pass
-	#hurtbox.activate()
 
 func update(delta: float) -> void:
 	var delta_frame: float = 1
@@ -611,7 +614,7 @@ func update_facing_dir(direction: Vector3) -> void:
 	else:
 		is_turning = false
 	global_facing_dir = target_dir
-	var dir_x: float = DetMath._math.cos(fposmod((cam.global_rotation.y - global_facing_dir), 2*PI))
+	var dir_x: float = DetMath._math.cos(fposmod((cam_pivot.global_rotation.y - global_facing_dir), 2*PI))
 	if absf(dir_x) > 0.1:
 		global_facing_dir_h = signf(DetMath._math.cos(global_facing_dir))
 		local_flip_h = signf(dir_x)

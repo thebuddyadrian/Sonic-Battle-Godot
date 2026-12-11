@@ -32,4 +32,4 @@ func _on_box_entered(area: Area3D) -> void:
 		#hurtbox_owner.grab_holder = grabbox_owner
 		hurtbox_owner.collbox.set_deferred(&"disabled", true)
 		grabbox_connected.emit(self, hurtbox)
-		deactivate()
+		#deactivate()

@@ -39,12 +39,12 @@ enum AngleTypes{
 
 
 
-var hit_damage: float
+var hit_damage: int
 var hit_angle: Vector2
 var hit_knockback: float
 var hit_stun: int
 var hit_lag: int
-var shield_damage: float
+var shield_damage: int
 var shield_knockback: float
 var shield_stun: int
 var shield_lag: int
@@ -71,7 +71,7 @@ func _get_property_list() -> Array[Dictionary]:
 	
 	properties.append({
 		"name": "hit_damage",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	
@@ -89,13 +89,13 @@ func _get_property_list() -> Array[Dictionary]:
 	
 	properties.append({
 		"name": "hit_stun",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	
 	properties.append({
 		"name": "hit_lag",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	
@@ -108,7 +108,7 @@ func _get_property_list() -> Array[Dictionary]:
 	
 	properties.append({
 		"name": "shield_damage",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	
@@ -120,13 +120,13 @@ func _get_property_list() -> Array[Dictionary]:
 	
 	properties.append({
 		"name": "shield_stun",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	
 	properties.append({
 		"name": "shield_lag",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	

@@ -213,42 +213,42 @@ func _on_box_entered(area: Area3D) -> void:
 			box_owner.chase_target = area_owner
 			area_owner.chase_window = FighterBrain.CHASE_WINDOW_FRAMES
 			area_owner.chase_target = box_owner
-	'''var player: PlayerBrain = area.owner
-	if hb_owner == player:
-		return
-	var dmg: float = get_damage(player.data.combat_def)
-	if !player_list.has(player):
-		player_list.append(player)
-		if area.collision_layer == GUARDBOX_LAYER:
-			if dmg >= player.data.guard_strength+40.0:
-				player.sm.set_state(player.sm.states.STN_BRK)
-				player.health -= get_damage(1.0)
-				hb_owner.sgauge += (get_damage(1.0)/4.0)*hb_owner.data.combat_sgauge_mult
-				player.stun = floorf(hitstun*2.5*player.data.combat_atk_mult)
-				player.velocity = Basis(Vector3.UP, hb_owner.global_facing_dir).x * -10.0
-			else:
-				player.sgauge += (get_damage(1.0)/2.0)*player.data.combat_sgauge_mult
-				hb_owner.sm.set_state(hb_owner.sm.states.STN_BLK)
-				hb_owner.stun = floorf(player.data.guard_blockstun/hb_owner.data.combat_blockstun_res)
-				hb_owner.velocity = Basis(Vector3.UP, hb_owner.global_facing_dir).x * -5.0
-		else:
-			if dmg > player.dmg_armor:
-				player.health -= dmg
-			player.sgauge += (dmg/8.0)*player.data.combat_sgauge_mult
-			if player.sm.state == player.sm.states.STN_GRB && hb_type != HitboxTypes.THW:
-				return
-			if dmg > player.flinch_armor:
-				var launch_vel: Vector3
-				player.stun = hitstun/player.data.combat_kb_res
-				launch_vel = get_launch_vel(area, player.data.combat_kb_res)
-				player.sm.hit_freeze(hitlag, launch_vel, launch_type)
-				player.sm.set_state(player.sm.states.HIT_FRZ)
-				if launch_type == LaunchTypes.HVY:
-					hb_owner.chase_window = PlayerBrain.CHASE_WINDOW_FRAMES
-					hb_owner.chase_target = player
-					player.chase_window = PlayerBrain.CHASE_WINDOW_FRAMES
-					player.chase_target = hb_owner
-				hb_owner.pause_dur = hitlag
-				hb_owner.pause_pos = hb_owner.global_position
-				hb_owner.pause_vel = hb_owner.velocity
-			hb_owner.sgauge += (get_damage(1.0)/4.0)*hb_owner.data.combat_sgauge_mult'''
+	#var player: PlayerBrain = area.owner
+	#if hb_owner == player:
+	#	return
+	#var dmg: float = get_damage(player.data.combat_def)
+	#if !player_list.has(player):
+	#	player_list.append(player)
+	#	if area.collision_layer == GUARDBOX_LAYER:
+	#		if dmg >= player.data.guard_strength+40.0:
+	#			player.sm.set_state(player.sm.states.STN_BRK)
+	#			player.health -= get_damage(1.0)
+	#			hb_owner.sgauge += (get_damage(1.0)/4.0)*hb_owner.data.combat_sgauge_mult
+	#			player.stun = floorf(hitstun*2.5*player.data.combat_atk_mult)
+	#			player.velocity = Basis(Vector3.UP, hb_owner.global_facing_dir).x * -10.0
+	#		else:
+	#			player.sgauge += (get_damage(1.0)/2.0)*player.data.combat_sgauge_mult
+	#			hb_owner.sm.set_state(hb_owner.sm.states.STN_BLK)
+	#			hb_owner.stun = floorf(player.data.guard_blockstun/hb_owner.data.combat_blockstun_res)
+	#			hb_owner.velocity = Basis(Vector3.UP, hb_owner.global_facing_dir).x * -5.0
+	#	else:
+	#		if dmg > player.dmg_armor:
+	#			player.health -= dmg
+	#		player.sgauge += (dmg/8.0)*player.data.combat_sgauge_mult
+	#		if player.sm.state == player.sm.states.STN_GRB && hb_type != HitboxTypes.THW:
+	#			return
+	#		if dmg > player.flinch_armor:
+	#			var launch_vel: Vector3
+	#			player.stun = hitstun/player.data.combat_kb_res
+	#			launch_vel = get_launch_vel(area, player.data.combat_kb_res)
+	#			player.sm.hit_freeze(hitlag, launch_vel, launch_type)
+	#			player.sm.set_state(player.sm.states.HIT_FRZ)
+	#			if launch_type == LaunchTypes.HVY:
+	#				hb_owner.chase_window = PlayerBrain.CHASE_WINDOW_FRAMES
+	#				hb_owner.chase_target = player
+	#				player.chase_window = PlayerBrain.CHASE_WINDOW_FRAMES
+	#				player.chase_target = hb_owner
+	#			hb_owner.pause_dur = hitlag
+	#			hb_owner.pause_pos = hb_owner.global_position
+	#			hb_owner.pause_vel = hb_owner.velocity
+	#		hb_owner.sgauge += (get_damage(1.0)/4.0)*hb_owner.data.combat_sgauge_mult

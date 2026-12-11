@@ -7,7 +7,7 @@ var position: Vector3 = Vector3.ZERO
 var anchor_rotation: Vector3 = Vector3.ZERO
 var box_rotation: Vector3 = Vector3.ZERO
 var scale: Vector3 = Vector3.ONE
-var duration: float = 0.0
+var duration: int = 0
 var rotation_mode: Globals.RotationModes = Globals.RotationModes.LTR
 var priority: int = 0
 var monitoring: bool = true
@@ -58,7 +58,7 @@ func _get_property_list() -> Array[Dictionary]:
 	
 	properties.append({
 		"name": "duration",
-		"type": TYPE_FLOAT,
+		"type": TYPE_INT,
 		"usage": PROPERTY_USAGE_DEFAULT
 	})
 	

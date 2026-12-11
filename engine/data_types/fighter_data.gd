@@ -388,7 +388,7 @@ class_name FighterData extends Resource
 #endregion
 #region THROWS
 @export_subgroup("Throws", "act_thw")
-@export_file("*.tres") var act_thw_fwd: String:
+@export_file("*..tres") var act_thw_fwd: String:
 	set(value):
 		act_thw_fwd = value
 		notify_property_list_changed()

@@ -137,3 +137,5 @@ label_settings = SubResource("LabelSettings_vn64n")
 script = ExtResource("2_1eg0s")
 physics_3d = true
 root_node = NodePath("..")
+
+[node name="SpawnParent" type="Node3D" parent="." unique_id=2015811739]

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bu80it8xkls4v"]
 
-[ext_resource type="Script" path="res://addons/delta_rollback/headless_check/HeadlessCheck.gd" id="1"]
+[ext_resource type="Script" uid="uid://c8p64hte3kir2" path="res://addons/delta_rollback/headless_check/HeadlessCheck.gd" id="1"]
 
-[node name="HeadlessCheck" type="Node"]
+[node name="HeadlessCheck" type="Node" unique_id=1302408476]
 script = ExtResource("1")

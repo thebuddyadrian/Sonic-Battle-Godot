@@ -5,9 +5,9 @@
 [ext_resource type="Script" uid="uid://rkkxdvstbqhq" path="res://engine/data_types/guardbox_data.gd" id="2_jjocw"]
 [ext_resource type="Script" uid="uid://cf1mhd3sjqm8" path="res://engine/data_types/hitbox_group.gd" id="3_xrbex"]
 [ext_resource type="Script" uid="uid://1sc8scxr35x" path="res://engine/data_types/hurtbox_data.gd" id="4_2v260"]
-[ext_resource type="Script" uid="uid://bbj5pxkmk5720" path="res://fighters/sonic/actions/movement/dsh_gnd/dsh_gnd.gd" id="5_0ve0l"]
+[ext_resource type="Script" uid="uid://bbj5pxkmk5720" path="res://fighters/sonic/actions/movement/dsh_gnd/dsh_gnd.gd" id="6_xrbex"]
 
 [resource]
-script = ExtResource("5_0ve0l")
+script = ExtResource("6_xrbex")
 anim_lib = ExtResource("1_jjocw")
 metadata/_custom_type_script = "uid://c5r5s7yeui30f"

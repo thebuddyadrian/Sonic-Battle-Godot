@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0vvar3dohp3n" path="res://menus/controls_settings/controls_settings_menu.gd" id="1_seh2c"]
 [ext_resource type="Theme" uid="uid://by533c5jnqvoi" path="res://menus/controls_settings/controls_settings_theme.tres" id="1_ww2ec"]
-[ext_resource type="PackedScene" uid="uid://cbkk1ut6e81c0" path="res://menus/controls_settings/controls_setup_player/controls_setup_player.tscn" id="1_y3qyo"]
+[ext_resource type="PackedScene" uid="uid://cbkk1ut6e81c0" path="res://engine/ui/controls_settings/controls_setup_player/controls_setup_player.tscn" id="1_y3qyo"]
 
 [node name="ControlsSettingsMenu" type="Control" unique_id=1398146051]
 layout_mode = 3

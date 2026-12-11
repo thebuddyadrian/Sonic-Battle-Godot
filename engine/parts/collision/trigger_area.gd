@@ -4,7 +4,7 @@ class_name TriggerArea extends Area3D
 var box_data: TriggerData
 var box_owner: EntityBody
 
-var frame: float
+var frame: int
 
 var coll: CollisionShape3D = CollisionShape3D.new()
 
@@ -20,19 +20,27 @@ func _init(_data: TriggerData, _owner: EntityBody) -> void:
 	box_data = _data
 	box_owner = _owner
 	debug_color = Color("0000ffff")
-
-func _ready() -> void:
-	area_entered.connect(_on_box_entered)
 	monitorable = get_data().monitorable
 	monitoring = get_data().monitoring
 	coll.shape = get_data().shape
 	coll.debug_color = debug_color
 	coll.debug_fill = true
 	add_child(coll)
-	reset()
+	coll.owner = self
+
+#func _ready() -> void:
+	#area_entered.connect(_on_box_entered)
+	#monitorable = get_data().monitorable
+	#monitoring = get_data().monitoring
+	#coll.shape = get_data().shape
+	#coll.debug_color = debug_color
+	#coll.debug_fill = true
+	#coll.owner = self
+	#add_child(coll)
+	#reset()
 
 func reset() -> void:
-	frame = 0.0
+	frame = 0
 	coll.position = box_data.position
 	coll.rotation_degrees = box_data.box_rotation
 	scale = get_data().scale
@@ -59,17 +67,14 @@ func update_rotation() -> void:
 
 func activate(data: Dictionary = {}) -> void:
 	reset()
-	if !is_inside_tree():
-		box_owner.add_child(self)
 
 func deactivate() -> void:
-	if is_inside_tree():
-		box_owner.remove_child(self)
+	SyncManager.despawn(self)
 
 func _physics_process(delta: float) -> void:
-	if box_owner.pause_dur == 0.0:
-		frame += floorf(delta*Globals.FPS)
-	if frame >= get_data().duration && get_data().duration > 0.0:
+	if box_owner.pause_dur == 0:
+		frame += 1
+	if frame >= get_data().duration && get_data().duration > 0:
 		deactivate()
 
 func _on_box_entered(area: Area3D) -> void:

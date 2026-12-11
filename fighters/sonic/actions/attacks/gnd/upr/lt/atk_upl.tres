@@ -1,9 +1,5 @@
-[gd_resource type="Resource" script_class="SonicAtkUpL" format=3 uid="uid://cbu6bqu4camrx"]
+[gd_resource type="Resource" format=3 uid="uid://cbu6bqu4camrx"]
 
-[ext_resource type="Script" uid="uid://b1l4tufitttqq" path="res://engine/data_types/grabbox_data.gd" id="1_csymo"]
-[ext_resource type="Script" uid="uid://rkkxdvstbqhq" path="res://engine/data_types/guardbox_data.gd" id="2_0wwd1"]
-[ext_resource type="Script" uid="uid://cf1mhd3sjqm8" path="res://engine/data_types/hitbox_group.gd" id="3_x6sh2"]
-[ext_resource type="Script" uid="uid://1sc8scxr35x" path="res://engine/data_types/hurtbox_data.gd" id="4_d5t8k"]
 [ext_resource type="Script" uid="uid://dpifxf00mupjb" path="res://fighters/sonic/actions/attacks/gnd/upr/lt/atk_upl.gd" id="5_65puw"]
 
 [resource]

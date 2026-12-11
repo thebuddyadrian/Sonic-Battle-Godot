@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SonicAtkArN" format=3 uid="uid://c081ix3b30364"]
+[gd_resource type="Resource" format=3 uid="uid://c081ix3b30364"]
 
 [ext_resource type="Script" uid="uid://b1l4tufitttqq" path="res://engine/data_types/grabbox_data.gd" id="1_8mr7a"]
 [ext_resource type="Script" uid="uid://rkkxdvstbqhq" path="res://engine/data_types/guardbox_data.gd" id="2_s242p"]

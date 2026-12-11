@@ -1,6 +1,7 @@
 extends Node3D
 class_name MatchScene
 
+const DummyNetworkAdaptor = preload("uid://0h5rbwery4hm")
 const CAMERA_ROOT = preload("uid://dgswtfbyqn45x") # player_camera.tscn
 const PLAYER_WINDOW = preload("uid://dhw76smlt6230") # player_window.tscn
 const PLAYER_HUD = preload("uid://bsemd68skb2c1") # player_hud.tscn
@@ -127,6 +128,7 @@ func initialize_match():
 		cameras[i].player_id_to_track = i + 1
 		player.name = str(i+1)
 		player.fighter_name = fighter
+		player.spawn_parent = $SpawnParent
 		player.kod.connect(_on_player_kod)
 		player.global_position = spawn_position.global_position
 		player.wake()
@@ -261,7 +263,10 @@ func _on_sync_manager_sync_error(msg: String) -> void:
 	SyncManager.clear_peers()
 
 func _on_local_button_pressed() -> void:
-	pass
+	main_menu.visible = false
+	SyncManager.network_adaptor = DummyNetworkAdaptor.new()
+	SyncManager.start()
 
 func _on_online_button_pressed() -> void:
 	connection_window.popup_centered()
+	SyncManager.reset_network_adaptor()
