@@ -68,7 +68,7 @@ texture_filter = 0
 script = ExtResource("3_jkidi")
 metadata/_custom_type_script = "uid://d0127k12xvws"
 
-[node name="NetworkAnimationPlayer" type="NetworkAnimationPlayer" parent="." unique_id=16981710]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1597660874]
 autoplay = &"Idle"
 
 [node name="FighterStateMachine" type="Node" parent="." unique_id=345778050]

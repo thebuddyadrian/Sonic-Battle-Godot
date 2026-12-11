@@ -133,7 +133,7 @@ material_overlay = SubResource("ShaderMaterial_4gjej")
 sprite_frames = ExtResource("6_or4nb")
 animation = &"idle"
 
-[node name="NetworkAnimationPlayer" parent="." index="4" unique_id=16981710]
+[node name="AnimationPlayer" parent="." index="4" unique_id=1597660874]
 libraries/ = SubResource("AnimationLibrary_67y5v")
 libraries/atk_ard = ExtResource("6_nyfx0")
 libraries/atk_arf = ExtResource("6_arxh7")

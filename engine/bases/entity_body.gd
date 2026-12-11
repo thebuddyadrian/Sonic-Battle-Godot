@@ -4,7 +4,7 @@ class_name EntityBody extends RapierCharacterBody3D
 @onready var center_point: Marker3D = $CenterPoint
 @onready var collbox: CollisionShape3D = $Collbox
 @onready var sprite: BattleAnimatedSprite3D = $SpriteAnchor/BillboardAnim
-@onready var anim_player: NetworkAnimationPlayer = $NetworkAnimationPlayer
+@onready var anim_player: AnimationPlayer = $AnimationPlayer
 
 var on_floor: bool = false
 var on_wall: bool = false
