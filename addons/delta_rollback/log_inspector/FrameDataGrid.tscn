@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c206huish0wid" path="res://addons/delta_rollback/log_inspector/FrameDataGrid.gd" id="1"]
 
-[node name="FrameViewerDataGrid" type="Tree" unique_id=687296481]
+[node name="FrameViewerDataGrid" type="Tree" unique_id=1897592462]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

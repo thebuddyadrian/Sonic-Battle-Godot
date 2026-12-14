@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cjoaib30ay7ol" path="res://addons/delta_rollback/debugger/DebugOverlay.gd" id="1"]
 
-[node name="DebugOverlay" type="HBoxContainer" unique_id=1879037734]
+[node name="DebugOverlay" type="HBoxContainer" unique_id=18530222]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

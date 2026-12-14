@@ -91,22 +91,26 @@ func can_enter() -> bool:
 
 func activate_hitbox(hitbox_name: String, add_data: Dictionary = {}) -> void:
 	var node := SyncManager.spawn("Hitbox", brain.spawn_parent, hitboxes[hitbox_name], add_data)
+	node.add_to_group("network_sync")
 	active_hitboxes.append(node.get_path())
 
 func activate_hurtbox(hurtbox_name: String, add_data: Dictionary = {}) -> void:
 	var node := SyncManager.spawn("Hurtbox", brain.spawn_parent, hurtboxes[hurtbox_name], add_data)
+	node.add_to_group("network_sync")
 	active_hurtboxes.append(node.get_path())
 
 func activate_grabbox(grabbox_name: String, add_data: Dictionary = {}) -> void:
 	var node := SyncManager.spawn("Grabbox", brain.spawn_parent, grabboxes[grabbox_name], add_data)
+	node.add_to_group("network_sync")
 	active_grabboxes.append(node.get_path())
 
 func activate_guardbox(guardbox_name: String, add_data: Dictionary = {}) -> void:
 	var node := SyncManager.spawn("Guardbox", brain.spawn_parent, guardboxes[guardbox_name], add_data)
+	node.add_to_group("network_sync")
 	active_guardboxes.append(node.get_path())
 
 func clean_null_boxes() -> void:
-	active_hitboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null)
-	active_hurtboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null)
-	active_grabboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null)
-	active_guardboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null)
+	active_hitboxes = active_hitboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null).duplicate()
+	active_hurtboxes = active_hurtboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null).duplicate()
+	active_grabboxes = active_grabboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null).duplicate()
+	active_guardboxes = active_guardboxes.filter(func(node_path): return brain.get_node_or_null(node_path) != null).duplicate()

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4msubmob6im5"]
 
-[ext_resource type="Texture2D" uid="uid://bisatn2ox7ndn" path="res://sonic_idle.png" id="1_qfk2h"]
-[ext_resource type="Texture2D" uid="uid://dlpflfbgbkx5f" path="res://icon.png" id="2_qmdfm"]
+[ext_resource type="Texture2D" uid="uid://by4srida44enh" path="res://icon.svg" id="1_qfk2h"]
+[ext_resource type="Texture2D" uid="uid://by4srida44enh" path="res://icon.svg" id="2_qmdfm"]
 
 [node name="Test" type="Node2D" unique_id=1807167101]
 

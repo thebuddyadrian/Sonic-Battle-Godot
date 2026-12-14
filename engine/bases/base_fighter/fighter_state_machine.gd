@@ -22,6 +22,7 @@ func _ready() -> void:
 	add_state("LND")
 	add_state("GRD")
 	add_state("HEL")
+	add_state("DGE_SPT")
 	add_state("DGE_FWD")
 	add_state("DGE_BAK")
 	add_state("DGE_AIR")
@@ -384,7 +385,7 @@ func state_update(delta: float) -> void:
 						return
 					if substate_start():
 						brain.play_anim(&"jump/loop")
-					elif brain.sub_frame == data.jump_short_frames_to_peak:
+					elif brain.sub_frame == data.jump_short_frames_to_peak-7:
 						brain.play_anim(&"jump/apex")
 					if brain.velocity.y <= 0.0:
 						change_substate(substates.FAL_NRM)
@@ -398,7 +399,7 @@ func state_update(delta: float) -> void:
 						return
 					if substate_start():
 						brain.play_anim(&"jump/loop")
-					elif brain.sub_frame == data.jump_full_frames_to_peak-6:
+					elif brain.sub_frame == data.jump_full_frames_to_peak-7:
 						brain.play_anim(&"jump/apex")
 					if brain.velocity.y <= 0.0:
 						change_substate(substates.FAL_NRM)
@@ -830,18 +831,18 @@ func state_update(delta: float) -> void:
 			match substate:
 				substates.IMP:
 					if brain.on_floor:
-						brain.velocity = brain.get_floor_normal()*absf(brain.knockback.length()*0.5)
+						brain.velocity = brain.floor_normal*absf(brain.knockback.length()*0.5)
 						change_substate(substates.CRS)
 				substates.CRS:
 					brain.apply_gravity(delta, -absf(brain.knockback.y))
 					if brain.on_floor:
-						var floor_normal: Vector3 = brain.get_floor_normal()
+						var floor_normal: Vector3 = brain.floor_normal
 						if Vector2(floor_normal.x, floor_normal.z).length() > 0.1:
 							brain.velocity.x = floor_normal.x*5.0
 							brain.velocity.z = floor_normal.z*5.0
 							brain.velocity.y = 5.0
 						else:
-							brain.velocity = Vector3(-5.0*DetMath._math.cos(brain.global_facing_dir), 5.0, -5.0*DetMath._math.sin(brain.global_facing_dir))
+							brain.velocity = Vector3(-5.0*RapierMath3D.sin(brain.global_facing_dir), 5.0, -5.0*RapierMath3D.cos(brain.global_facing_dir))
 						change_state(states.CRS_FLR)
 		states.CRS_WAL:
 			if brain.frame == 15:
@@ -858,7 +859,7 @@ func state_update(delta: float) -> void:
 				brain.velocity.z *= exp(-0.95*delta)
 				
 				if brain.on_floor:
-					brain.velocity = Vector3(-6.0*DetMath._math.cos(brain.global_facing_dir), 5.0, 6.0*DetMath._math.sin(brain.global_facing_dir))
+					brain.velocity = Vector3(-6.0*RapierMath3D.sin(brain.global_facing_dir), 5.0, 6.0*RapierMath3D.cos(brain.global_facing_dir))
 					change_state(states.CRS_FLR)
 		states.CRS_FLR:
 			brain.apply_gravity(delta, -40.0)

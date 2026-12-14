@@ -8,9 +8,8 @@ func wake() -> void:
 func start(old_state: int) -> void:
 	super(old_state)
 	brain.snap_to_floor = false
-	if brain.move_input_raw.length() > PlayerInput.DEADZONE:
-		brain.update_facing_dir(brain.move_input)
-	brain.velocity = brain.input_raw_to_world(brain.last_move_input_raw)*20.0
+	brain.velocity.x = RapierMath3D.sin(brain.global_facing_dir)*20.0
+	brain.velocity.z = RapierMath3D.cos(brain.global_facing_dir)*20.0
 	brain.velocity.y = 10.0
 	brain.play_anim(&"dsh_gnd/start", true)
 
@@ -34,7 +33,7 @@ func update(delta: float) -> void:
 	if brain.frame >= 18:
 		if brain.jump_buffer > 0:
 			brain.jump_buffer = 0
-			sm.change_state(sm.states.AIR_ACT)
+			sm.change_state(sm.states.DSH_AIR)
 			return
 	if brain.frame >= 2:
 		sm.input_fast_fall()

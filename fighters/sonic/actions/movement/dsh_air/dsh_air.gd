@@ -8,7 +8,8 @@ func wake() -> void:
 
 func start(old_state: int) -> void:
 	super(old_state)
-	
+	brain.velocity.x = RapierMath3D.sin(brain.global_facing_dir)*15.0
+	brain.velocity.z = RapierMath3D.cos(brain.global_facing_dir)*15.0
 	brain.velocity.y = 5.0
 	brain.play_anim(&"dsh_air/start", true)
 	uses += 1
@@ -42,11 +43,11 @@ func update(delta: float) -> void:
 		return
 	if brain.frame >= 7 || brain.fast_falling:
 		if brain.fast_falling:
-			brain.apply_gravity(delta, -300.0, INF)
-			brain.walk(Vector3.ZERO, data.air_speed, 0.0, data.get_walk_decel_amount(), delta)
+			brain.apply_gravity(delta, data.get_fast_fall_gravity(), data.fall_fast_max_speed)
 		else:
 			brain.apply_gravity(delta, data.get_fall_gravity(), data.fall_max_speed)
-			brain.walk(Vector3.ZERO, data.air_speed, 0.0, data.get_air_decel_amount(), delta)
+		brain.velocity.x = move_toward(brain.velocity.x, 0.0, delta)
+		brain.velocity.z = move_toward(brain.velocity.z, 0.0, delta)
 	if brain.on_floor && brain.frame >= 12:
 		brain.land(15, 2.5)
 

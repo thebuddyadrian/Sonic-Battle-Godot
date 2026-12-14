@@ -2,64 +2,64 @@
 
 [ext_resource type="Script" uid="uid://dqkh77c4yt2hf" path="res://addons/delta_rollback/log_inspector/StateInputViewer.gd" id="1"]
 
-[node name="StateInputViewer" type="VBoxContainer" unique_id=2015341396]
+[node name="StateInputViewer" type="VBoxContainer" unique_id=1469348304]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 size_flags_vertical = 3
 script = ExtResource("1")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1204047368]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1287636061]
 layout_mode = 2
 
-[node name="TickNumberLabel" type="Label" parent="HBoxContainer" unique_id=465276408]
+[node name="TickNumberLabel" type="Label" parent="HBoxContainer" unique_id=153581726]
 layout_mode = 2
 text = "Tick:"
 
-[node name="TickNumber" type="SpinBox" parent="HBoxContainer" unique_id=434998862]
+[node name="TickNumber" type="SpinBox" parent="HBoxContainer" unique_id=653641647]
 layout_mode = 2
 max_value = 0.0
 rounded = true
 
-[node name="StartButton" type="Button" parent="HBoxContainer" unique_id=2114635582]
+[node name="StartButton" type="Button" parent="HBoxContainer" unique_id=193161896]
 layout_mode = 2
 text = "Start"
 
-[node name="PreviousMismatchButton" type="Button" parent="HBoxContainer" unique_id=65259796]
+[node name="PreviousMismatchButton" type="Button" parent="HBoxContainer" unique_id=1422791656]
 layout_mode = 2
 text = "<< Previous Mismatch"
 
-[node name="NextMismatchButton" type="Button" parent="HBoxContainer" unique_id=2044608068]
+[node name="NextMismatchButton" type="Button" parent="HBoxContainer" unique_id=584968926]
 layout_mode = 2
 text = "Next Mismatch >>"
 
-[node name="EndButton" type="Button" parent="HBoxContainer" unique_id=983899249]
+[node name="EndButton" type="Button" parent="HBoxContainer" unique_id=457297473]
 layout_mode = 2
 text = "End"
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=1157216495]
+[node name="GridContainer" type="GridContainer" parent="." unique_id=935465502]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 5
 columns = 2
 
-[node name="InputLabel" type="Label" parent="GridContainer" unique_id=1494959623]
+[node name="InputLabel" type="Label" parent="GridContainer" unique_id=1540948943]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Input:"
 
-[node name="InputMismatchesLabel" type="Label" parent="GridContainer" unique_id=1201180631]
+[node name="InputMismatchesLabel" type="Label" parent="GridContainer" unique_id=585898673]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Input Mismatches:"
 
-[node name="InputPanel" type="Panel" parent="GridContainer" unique_id=2043780323]
+[node name="InputPanel" type="Panel" parent="GridContainer" unique_id=1732624910]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="InputDataTree" type="Tree" parent="GridContainer/InputPanel" unique_id=866704820]
+[node name="InputDataTree" type="Tree" parent="GridContainer/InputPanel" unique_id=109444590]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -67,12 +67,12 @@ columns = 2
 hide_root = true
 select_mode = 1
 
-[node name="InputMismatchesPanel" type="Panel" parent="GridContainer" unique_id=2134435486]
+[node name="InputMismatchesPanel" type="Panel" parent="GridContainer" unique_id=883970914]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="InputMismatchesDataTree" type="Tree" parent="GridContainer/InputMismatchesPanel" unique_id=609364787]
+[node name="InputMismatchesDataTree" type="Tree" parent="GridContainer/InputMismatchesPanel" unique_id=1904383596]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -81,22 +81,22 @@ column_titles_visible = true
 hide_root = true
 select_mode = 1
 
-[node name="StateLabel" type="Label" parent="GridContainer" unique_id=1253337386]
+[node name="StateLabel" type="Label" parent="GridContainer" unique_id=867902517]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "State:"
 
-[node name="StateMismatchesLabel" type="Label" parent="GridContainer" unique_id=1171670052]
+[node name="StateMismatchesLabel" type="Label" parent="GridContainer" unique_id=748058753]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "State Mismatches:"
 
-[node name="StatePanel" type="Panel" parent="GridContainer" unique_id=1605711720]
+[node name="StatePanel" type="Panel" parent="GridContainer" unique_id=1018514332]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="StateDataTree" type="Tree" parent="GridContainer/StatePanel" unique_id=205235103]
+[node name="StateDataTree" type="Tree" parent="GridContainer/StatePanel" unique_id=1199647579]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -104,12 +104,12 @@ columns = 2
 hide_root = true
 select_mode = 1
 
-[node name="StateMismatchesPanel" type="Panel" parent="GridContainer" unique_id=1365215523]
+[node name="StateMismatchesPanel" type="Panel" parent="GridContainer" unique_id=1586342100]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="StateMismatchesDataTree" type="Tree" parent="GridContainer/StateMismatchesPanel" unique_id=1461633768]
+[node name="StateMismatchesDataTree" type="Tree" parent="GridContainer/StateMismatchesPanel" unique_id=1717821535]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

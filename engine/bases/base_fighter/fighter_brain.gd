@@ -395,6 +395,11 @@ func _load_state(state: Dictionary) -> void:
 					action.set(prop_name, state[action_name.path_join(prop_name)])
 	force_update_transform()
 
+#func _interpolate_state(old_state: Dictionary, new_state: Dictionary, weight: float) -> void:
+	#sprite.global_position.x = lerpf(old_state['global_position_x'], new_state['global_position_x'], weight)
+	#sprite.global_position.y = lerpf(old_state['global_position_y'], new_state['global_position_y'], weight)
+	#sprite.global_position.z = lerpf(old_state['global_position_z'], new_state['global_position_z'], weight)
+
 func wake() -> void:
 	start()
 
@@ -530,7 +535,7 @@ func apply_gravity(delta: float, gravity_strength: float, max_speed: float = dat
 		velocity.y = maxf(-max_speed, velocity.y)
 
 func input_raw_to_world(input_raw: Vector2) -> Vector3:
-	var input: Vector3 = round(Vector3(DetMath.rotated(input_raw, cam.rotation.y).x, 0.0, DetMath.rotated(input_raw, cam.rotation.y).y)).normalized()
+	var input: Vector3 = Vector3(DetMath.rotated(input_raw, cam_pivot.rotation.y).x, 0.0, DetMath.rotated(input_raw, cam_pivot.rotation.y).y).normalized()
 	return input
 
 static func get_joy_input(input: Vector2, deadzone: float = PlayerInput.DEADZONE) -> Vector2:
@@ -606,17 +611,17 @@ func play_anim(anim_name: StringName, reset: bool = false) -> void:
 	anim_player.advance(0.0)
 
 func update_facing_dir(direction: Vector3) -> void:
-	var target_dir: float = DetMath.signed_angle_to_3d(Vector3.RIGHT, direction, Vector3.UP)
-	var facing_dir_x: float = DetMath._math.cos(global_facing_dir)
-	var target_dir_x: float = DetMath._math.cos(target_dir)
+	var target_dir: float = DetMath.signed_angle_to_3d(Vector3.BACK, direction, Vector3.UP)
+	var facing_dir_x: float = RapierMath3D.sin(global_facing_dir)
+	var target_dir_x: float = RapierMath3D.sin(target_dir)
 	if absf(facing_dir_x) > 0.1 && absf(target_dir_x) > 0.1:
 		is_turning = signf(target_dir_x) == -signf(facing_dir_x)
 	else:
 		is_turning = false
 	global_facing_dir = target_dir
-	var dir_x: float = DetMath._math.cos(fposmod((cam_pivot.global_rotation.y - global_facing_dir), 2*PI))
+	var dir_x: float = RapierMath3D.sin(fposmod((cam_pivot.global_rotation.y - global_facing_dir), 2*PI))
 	if absf(dir_x) > 0.1:
-		global_facing_dir_h = signf(DetMath._math.cos(global_facing_dir))
+		global_facing_dir_h = signf(RapierMath3D.sin(global_facing_dir))
 		local_flip_h = signf(dir_x)
 		
 

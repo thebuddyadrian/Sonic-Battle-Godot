@@ -27,6 +27,7 @@ func _init(_data: TriggerData, _owner: EntityBody) -> void:
 	coll.debug_fill = true
 	add_child(coll)
 	coll.owner = self
+	area_entered.connect(_on_box_entered)
 
 #func _ready() -> void:
 	#area_entered.connect(_on_box_entered)
@@ -65,17 +66,32 @@ func update_rotation() -> void:
 			facing = snappedf(box_owner.global_facing_dir, PI/2)
 	rotation += Vector3.UP*facing
 
+func _network_spawn(data: Dictionary) -> void:
+	activate(data)
+
 func activate(data: Dictionary = {}) -> void:
 	reset()
 
 func deactivate() -> void:
 	SyncManager.despawn(self)
 
-func _physics_process(delta: float) -> void:
+func _network_process(input: Dictionary) -> void:
 	if box_owner.pause_dur == 0:
 		frame += 1
 	if frame >= get_data().duration && get_data().duration > 0:
 		deactivate()
+
+func _save_state() -> Dictionary:
+	return {
+		'frame' = frame,
+		'box_pos' = self.global_position,
+		'coll_pos' = coll.global_position,
+	}
+
+func _load_state(state: Dictionary) -> void:
+	frame = state['frame']
+	self.global_position = state['box_pos']
+	coll.global_position = state['coll_pos']
 
 func _on_box_entered(area: Area3D) -> void:
 	if !(area is TriggerArea):

@@ -2,17 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bgei8t6cfl8oa" path="res://addons/delta_rollback/log_inspector/FrameViewerTimeOffsetSetting.gd" id="1"]
 
-[node name="FrameViewerTimeOffsetSetting" type="HBoxContainer" unique_id=1570282533]
+[node name="FrameViewerTimeOffsetSetting" type="HBoxContainer" unique_id=883933393]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 24.0
 script = ExtResource("1")
 
-[node name="PeerLabel" type="Label" parent="." unique_id=250704048]
+[node name="PeerLabel" type="Label" parent="." unique_id=1273798461]
 layout_mode = 2
 text = "Peer X"
 
-[node name="OffsetValue" type="SpinBox" parent="." unique_id=1524418068]
+[node name="OffsetValue" type="SpinBox" parent="." unique_id=1245001455]
 layout_mode = 2
 min_value = -10000.0
 max_value = 10000.0
@@ -20,7 +20,7 @@ rounded = true
 allow_greater = true
 allow_lesser = true
 
-[node name="MillisecondsLabel" type="Label" parent="." unique_id=1029752691]
+[node name="MillisecondsLabel" type="Label" parent="." unique_id=1630649758]
 layout_mode = 2
 size_flags_horizontal = 9
 text = "ms"
